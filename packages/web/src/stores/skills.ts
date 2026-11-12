@@ -21,6 +21,10 @@ export interface Skill {
   dateAdded: string
   addedDaysAgo: number
   hasLocalContent: boolean
+  /** GitHub stars (repos from the curated list) */
+  stars?: number
+  /** Primary repo language (repos from the curated list) */
+  language?: string
   /** 'index' | 'project' | 'global' */
   sourceType?: 'index' | 'project' | 'global'
   /** Filesystem path to local SKILL.md */
@@ -111,11 +115,12 @@ export const useSkillsStore = defineStore('skills', () => {
   /**
    * Skill loading strategy (LobeHub-inspired):
    *
-   * Skills come from THREE sources at runtime — no build step needed:
+   * Skills come from THREE sources at runtime:
    *
-   * 1. /content/skills-registry.json — Community-maintained registry of ALL known
-   *    skills from any repo. Anyone adds entries via PR. Ships with the app.
-   *    No hardcoded repo lists, no GitHub API calls at build time.
+   * 1. /content/skills-list.json — the repos in the maintainer's GitHub star list
+   *    (Drakaniia/skilss), refreshed weekly by the update-skills-list workflow
+   *    (or `bun run update:skills-list`). Falls back to the legacy community registry
+   *    (/content/skills-registry.json) when the list file is missing or empty.
    *
    * 2. /skills-index.json — Locally installed skills via `grail index`.
    *    Written by the CLI to public/skills-index.json. May not exist (no CLI).
@@ -134,16 +139,21 @@ export const useSkillsStore = defineStore('skills', () => {
 
     loadPromise = (async () => {
       try {
-        // Phase 1: Load community registry (always available, committed to git)
-        let registry: Skill[] = []
-        try {
-          const regResp = await fetch('/content/skills-registry.json', { cache: 'no-cache' })
-          if (regResp.ok) {
-            registry = (await regResp.json()) as Skill[]
+        // Phase 1: Load the curated GitHub list, falling back to the legacy registry
+        const fetchCatalog = async (path: string): Promise<Skill[]> => {
+          try {
+            const resp = await fetch(path, { cache: 'no-cache' })
+            if (resp.ok) {
+              const data = (await resp.json()) as unknown
+              return Array.isArray(data) ? (data as Skill[]) : []
+            }
+          } catch {
+            // File may not exist in dev — that's fine
           }
-        } catch {
-          // Registry may not exist in dev — that's fine
+          return []
         }
+        let registry = await fetchCatalog('/content/skills-list.json')
+        if (registry.length === 0) registry = await fetchCatalog('/content/skills-registry.json')
 
         // Phase 2: Load locally installed skills (optional)
         let local: Skill[] = []

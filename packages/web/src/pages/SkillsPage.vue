@@ -65,7 +65,7 @@ const displaySkills = computed(() => {
 
   switch (store.activeTab) {
     case 'popular':
-      result.sort((a, b) => b.views - a.views)
+      result.sort((a, b) => (b.stars ?? b.views) - (a.stars ?? a.views))
       break
     case 'trending':
       result.sort((a, b) => b.uses - a.uses)
