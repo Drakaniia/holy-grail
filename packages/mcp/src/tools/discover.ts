@@ -16,6 +16,13 @@ import { LIST_DEFAULT_LIMIT, LIST_MAX_LIMIT } from '../constants.js'
 import { ensureCatalog } from '../data.js'
 import type { CatalogKind } from '../types.js'
 import { buildResponse, fail, page, responseFormatSchema } from './common.js'
+import {
+  byTagsOutput,
+  categoriesOutput,
+  relatedOutput,
+  tagsOutput,
+  trendingOutput,
+} from './output-schemas.js'
 
 const READ_ONLY = {
   readOnlyHint: true,
@@ -276,6 +283,7 @@ Examples:
   - "What kinds of sites are in the catalog?" -> kind="site"
   - "Which category names can I filter MCP servers by?" -> kind="mcp"`,
       inputSchema: z.object({ kind: optionalKind, response_format: responseFormatSchema }).strict(),
+      outputSchema: categoriesOutput,
       annotations: READ_ONLY,
     },
     async (params) => {
@@ -315,6 +323,7 @@ Examples:
           response_format: responseFormatSchema,
         })
         .strict(),
+      outputSchema: tagsOutput,
       annotations: READ_ONLY,
     },
     async (params) => {
@@ -375,6 +384,7 @@ Examples:
           response_format: responseFormatSchema,
         })
         .strict(),
+      outputSchema: byTagsOutput,
       annotations: READ_ONLY,
     },
     async (params) => {
@@ -448,6 +458,7 @@ Examples:
           response_format: responseFormatSchema,
         })
         .strict(),
+      outputSchema: trendingOutput,
       annotations: READ_ONLY,
     },
     async (params) => {
@@ -522,6 +533,7 @@ Error Handling:
           response_format: responseFormatSchema,
         })
         .strict(),
+      outputSchema: relatedOutput,
       annotations: READ_ONLY,
     },
     async (params) => {

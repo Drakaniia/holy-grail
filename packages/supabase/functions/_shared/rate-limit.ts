@@ -15,7 +15,29 @@ function readPositiveInteger(name: string, fallback: number) {
   return Number.isInteger(value) && value > 0 ? value : fallback
 }
 
+function timingSafeEqual(a: string, b: string) {
+  const left = new TextEncoder().encode(a)
+  const right = new TextEncoder().encode(b)
+  if (left.length !== right.length) return false
+  let diff = 0
+  for (let i = 0; i < left.length; i++) diff |= left[i] ^ right[i]
+  return diff === 0
+}
+
+// The hosted MCP server calls from Vercel's shared egress IPs; with the shared
+// secret it forwards the end user's IP so each client gets its own bucket.
+function forwardedProxyClientIp(req: Request) {
+  const secret = Deno.env.get('MCP_PROXY_SECRET')?.trim()
+  const presented = req.headers.get('x-holy-grail-proxy-secret')
+  const clientIp = req.headers.get('x-holy-grail-client-ip')?.trim()
+  if (!secret || !presented || !clientIp) return null
+  return timingSafeEqual(presented, secret) ? clientIp : null
+}
+
 function getClientIp(req: Request) {
+  const proxied = forwardedProxyClientIp(req)
+  if (proxied) return proxied
+
   const forwardedFor = req.headers
     .get('x-forwarded-for')
     ?.split(',')

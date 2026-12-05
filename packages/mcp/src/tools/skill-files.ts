@@ -21,6 +21,7 @@ import {
   type SkillFile,
 } from '../skill-files.js'
 import { fail, notFound, ok } from './common.js'
+import { installSkillOutput, skillFilesOutput } from './output-schemas.js'
 
 const slugSchema = z
   .string()
@@ -146,6 +147,7 @@ Error Handling:
             .describe('false = list files without contents'),
         })
         .strict(),
+      outputSchema: skillFilesOutput,
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,
@@ -242,6 +244,7 @@ The project directory is HOLY_GRAIL_PROJECT_DIR if set, else the server's workin
             .describe('Replace an existing installation of this skill (default: false)'),
         })
         .strict(),
+      outputSchema: installSkillOutput,
       annotations: {
         readOnlyHint: false,
         destructiveHint: true,

@@ -13,6 +13,7 @@ import {
 } from '../data.js'
 import { formatStats } from '../format.js'
 import { buildResponse } from './common.js'
+import { statsOutput } from './output-schemas.js'
 
 const StatsInputSchema = z
   .object({
@@ -40,6 +41,7 @@ Examples:
   - "How many MCP servers are in the catalog?" -> get_stats then read counts.mcp
   - "What are the biggest parent categories?" -> get_stats then inspect byParentCategory`,
       inputSchema: StatsInputSchema,
+      outputSchema: statsOutput,
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,

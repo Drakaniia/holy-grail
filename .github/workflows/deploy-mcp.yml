@@ -7,6 +7,7 @@
 # ordered rewrite ^/mcp$ -> /api/mcp.
 #
 # Requires repo secrets: VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID.
+# Optional: HOLY_GRAIL_PROXY_SECRET (per-client submit rate limits).
 # Steps are skipped when the token is not configured (secrets cannot appear in
 # job-level `if` for push/dispatch events, so the gate lives on each step).
 
@@ -71,7 +72,16 @@ jobs:
       - name: Deploy to production
         if: ${{ env.VERCEL_TOKEN != '' }}
         working-directory: packages/web
-        run: npx --yes vercel@latest deploy --prebuilt --prod --yes --token=$VERCEL_TOKEN
+        env:
+          # Runtime env for the /mcp function: lets submit-tool rate-limit on the
+          # end user's IP (must equal MCP_PROXY_SECRET on Supabase).
+          HOLY_GRAIL_PROXY_SECRET: ${{ secrets.HOLY_GRAIL_PROXY_SECRET }}
+        run: |
+          ENV_ARGS=()
+          if [ -n "$HOLY_GRAIL_PROXY_SECRET" ]; then
+            ENV_ARGS+=(--env "HOLY_GRAIL_PROXY_SECRET=$HOLY_GRAIL_PROXY_SECRET")
+          fi
+          npx --yes vercel@latest deploy --prebuilt --prod --yes --token=$VERCEL_TOKEN "${ENV_ARGS[@]}"
       - name: Verify the deployed MCP endpoint
         if: ${{ env.VERCEL_TOKEN != '' }}
         run: bun packages/mcp/scripts/verify-remote.mjs https://holy-grail-eta.vercel.app/mcp

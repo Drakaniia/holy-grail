@@ -1,5 +1,6 @@
 export const SERVER_NAME = 'holy-grail-mcp-server'
-export const SERVER_VERSION = '1.0.0'
+// Bumped by release-please (extra-files); evals assert it matches package.json.
+export const SERVER_VERSION = '1.4.0' // x-release-please-version
 
 // Response size cap; oversized payloads truncate with a pointer to filters/paging.
 export const CHARACTER_LIMIT = 25000

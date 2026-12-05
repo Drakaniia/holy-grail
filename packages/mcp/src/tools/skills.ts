@@ -7,6 +7,7 @@ import { ensureCatalog, loadSkills } from '../data.js'
 import { formatSkill, formatSkillList, installHint } from '../format.js'
 import type { Skill } from '../types.js'
 import { buildResponse, notFound, page, responseFormatSchema } from './common.js'
+import { listOutput, skillOutput } from './output-schemas.js'
 
 const GetSkillInputSchema = z
   .object({
@@ -74,6 +75,7 @@ Examples:
 Error Handling:
   - "No skill with slug 'X'. Use search or list_skills to find valid slugs."`,
       inputSchema: GetSkillInputSchema,
+      outputSchema: skillOutput,
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,
@@ -111,6 +113,7 @@ Examples:
   - "List skills in category AI" -> category="AI"
   - Use get_skill for full details including the install command.`,
       inputSchema: ListSkillsInputSchema,
+      outputSchema: listOutput,
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,

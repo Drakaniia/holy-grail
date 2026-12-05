@@ -145,6 +145,82 @@ jobs:
           path: grail-${{ matrix.target }}${{ matrix.ext }}
 
   # ── Create draft GitHub Release with all assets ─────────────────────────
+  # ── Publish holy-grail-mcp to npm + the official MCP Registry ────────────
+  # npm trusted publishing is bound to this file name (release.yml); keep the
+  # job here. npm CLI is used only because bun publish has no OIDC support.
+  publish-mcp:
+    needs: [context, validate]
+    if: needs.context.outputs.is_mcp == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing + MCP Registry github-oidc login
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.1
+    steps:
+      - name: Checkout exact tag
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+          submodules: recursive
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      # Trusted publishing needs npm >= 11.5.1 (Node 24 ships it).
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check versions agree with the tag
+        shell: bash
+        run: |
+          TAG="${{ needs.context.outputs.tag }}"
+          VERSION="${TAG##*/v}"
+          cd packages/mcp
+          test "$(jq -r .version package.json)" = "$VERSION"
+          test "$(jq -r .version server.json)" = "$VERSION"
+          test "$(jq -r '.packages[0].version' server.json)" = "$VERSION"
+          test "$(jq -r .mcpName package.json)" = "$(jq -r .name server.json)"
+
+      - name: Build core
+        run: bun run --cwd packages/core build
+
+      # prepublishOnly runs the full build:mcp (tsc → snapshot → bundles).
+      - name: Publish to npm
+        working-directory: packages/mcp
+        run: npm publish --access public
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        working-directory: packages/mcp
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Publish to MCP Registry
+        working-directory: packages/mcp
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+
   create-release:
     needs: [context, validate, build-binaries]
     if: always() && needs.context.result == 'success' && needs.validate.result == 'success' && (needs.build-binaries.result == 'success' || needs.build-binaries.result == 'skipped')

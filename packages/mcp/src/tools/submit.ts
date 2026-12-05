@@ -17,6 +17,7 @@ import { catalogEntries, type CatalogEntry } from '../catalog.js'
 import { DEFAULT_SITE_URL, DEFAULT_SUPABASE_URL, SUBMIT_TIMEOUT_MS } from '../constants.js'
 import { ensureCatalog } from '../data.js'
 import { fail, ok } from './common.js'
+import { submitOutput } from './output-schemas.js'
 
 /** Must stay in sync with CATEGORIES in packages/supabase/functions/submit-tool/index.ts. */
 export const SUBMISSION_CATEGORIES = [
@@ -134,7 +135,10 @@ function supabaseUrl(): string {
   return (process.env.HOLY_GRAIL_SUPABASE_URL?.trim() || DEFAULT_SUPABASE_URL).replace(/\/+$/, '')
 }
 
-async function sendSubmission(submission: Submission): Promise<CallToolResult> {
+async function sendSubmission(
+  submission: Submission,
+  clientIp: string | undefined,
+): Promise<CallToolResult> {
   const endpoint = `${supabaseUrl()}/functions/v1/submit-tool`
   const headers: Record<string, string> = {
     'content-type': 'application/json',
@@ -147,6 +151,13 @@ async function sendSubmission(submission: Submission): Promise<CallToolResult> {
   if (key) {
     headers.apikey = key
     headers.authorization = `Bearer ${key}`
+  }
+  // Hosted calls all leave from Vercel's shared egress IPs. With the shared
+  // secret, the submit function rate-limits on the forwarded end-user IP instead.
+  const proxySecret = process.env.HOLY_GRAIL_PROXY_SECRET?.trim()
+  if (proxySecret && clientIp) {
+    headers['x-holy-grail-proxy-secret'] = proxySecret
+    headers['x-holy-grail-client-ip'] = clientIp
   }
 
   let response: Response
@@ -194,7 +205,11 @@ async function sendSubmission(submission: Submission): Promise<CallToolResult> {
   return fail(`Submission rejected: ${message}`)
 }
 
-async function submit(submission: Submission, dryRun: boolean): Promise<CallToolResult> {
+async function submit(
+  submission: Submission,
+  dryRun: boolean,
+  clientIp: string | undefined,
+): Promise<CallToolResult> {
   await ensureCatalog()
   const duplicate = findDuplicate(submission.name, submission.url)
   if (duplicate) {
@@ -209,7 +224,7 @@ async function submit(submission: Submission, dryRun: boolean): Promise<CallTool
       { ok: true, dry_run: true, submission },
     )
   }
-  return sendSubmission(submission)
+  return sendSubmission(submission, clientIp)
 }
 
 function buildNote(parts: Array<string | undefined>): string {
@@ -218,7 +233,10 @@ function buildNote(parts: Array<string | undefined>): string {
     .slice(0, NOTE_MAX)
 }
 
-export function registerSubmitTools(server: SdkMcpServer): void {
+export function registerSubmitTools(
+  server: SdkMcpServer,
+  options: { clientIp?: string } = {},
+): void {
   server.registerTool(
     'submit_site',
     {
@@ -246,6 +264,7 @@ Returns:
             .describe('Best-fitting catalog category, e.g. "Development - Tooling"'),
         })
         .strict(),
+      outputSchema: submitOutput,
       annotations: { ...WRITE_ANNOTATIONS, title: 'Suggest a Site' },
     },
     async (params) =>
@@ -258,6 +277,7 @@ Returns:
           submitter_note: buildNote([params.note]),
         },
         params.dry_run,
+        options.clientIp,
       ),
   )
 
@@ -296,6 +316,7 @@ Returns:
             .describe('Notable tool names, e.g. ["query", "list_tables"]'),
         })
         .strict(),
+      outputSchema: submitOutput,
       annotations: { ...WRITE_ANNOTATIONS, title: 'Suggest an MCP Server' },
     },
     async (params) =>
@@ -313,6 +334,7 @@ Returns:
           ]),
         },
         params.dry_run,
+        options.clientIp,
       ),
   )
 }

@@ -6,6 +6,7 @@ import { LIST_DEFAULT_LIMIT, LIST_MAX_LIMIT } from '../constants.js'
 import { ensureCatalog, loadMcpServers } from '../data.js'
 import { formatMcpServer, formatMcpServerList } from '../format.js'
 import { buildResponse, notFound, page, responseFormatSchema } from './common.js'
+import { listOutput, mcpServerOutput } from './output-schemas.js'
 
 const GetMcpServerInputSchema = z
   .object({
@@ -70,6 +71,7 @@ Examples:
 Error Handling:
   - "No MCP server with slug 'X'. Use search or list_mcp_servers to find valid slugs."`,
       inputSchema: GetMcpServerInputSchema,
+      outputSchema: mcpServerOutput,
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,
@@ -106,6 +108,7 @@ Examples:
   - "List all database MCP servers" -> category="Database"
   - Use get_mcp_server for the full tool list and install command.`,
       inputSchema: ListMcpServersInputSchema,
+      outputSchema: listOutput,
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,

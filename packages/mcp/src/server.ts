@@ -20,6 +20,8 @@ export interface CreateServerOptions {
    * (writes to local disk). 'http' is the hosted endpoint; otherwise identical.
    */
   transport?: 'stdio' | 'http'
+  /** End-user IP of a hosted request, forwarded so submissions are rate-limited per client. */
+  clientIp?: string
 }
 
 const INSTRUCTIONS = `Holy Grail is a curated catalog of developer tools and sites, Chrome extensions, MCP servers and AI agent skills.
@@ -50,7 +52,7 @@ export function createServer(options: CreateServerOptions = {}): McpServer {
   registerStatsTool(server)
   registerDiscoveryTools(server)
   registerSkillFileTools(server, { canInstallSkills })
-  registerSubmitTools(server)
+  registerSubmitTools(server, { clientIp: options.clientIp })
   registerResources(server)
   registerPrompts(server, { canInstallSkills })
   return server
