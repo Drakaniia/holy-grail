@@ -1,0 +1,75 @@
+slug: amp
+name: Amp
+description: Amp CLI setup reference for AI-assisted terminal coding workflows.
+category: AI CLI
+parentCategory: development
+subcategory: cli-tools
+stars: 190
+watchers: 5
+addedDaysAgo: 0
+license: Apache-2.0
+lastCommit: 10 days ago
+lastRelease: No releases
+version: ''
+contributors: 8
+commitsThisYear: 4
+releases: 0
+platforms:
+  - CLI
+deployment:
+  - Local CLI
+website: https://ampcode.com/manual#install
+docs: https://ampcode.com/manual#install
+sourceCode: https://github.com/ampcode/amp.nvim
+icon: amp
+verified: true
+featured: false
+tags:
+  - cli-tools
+  - ai
+  - cli
+  - coding-agent
+  - terminal
+atGlance: Amp is a supported CLI provider for AI-assisted coding workflows.
+fullDescription: >-
+  Amp is cataloged as a CLI tool for developers who want AI-assisted coding from the terminal. The
+  setup command is shown directly on this CLI tool page for quick installation or authentication.
+coreFeatures:
+  - name: Supported CLI Provider
+    description: Amp is tracked as a supported AI coding CLI for terminal-based development workflows.
+    icon: check
+  - name: Setup Command
+    description: The primary install or authentication command is available directly on the detail page.
+    icon: check
+additionalFeatures:
+  - name: Terminal Workflow
+    description: Designed for command-line setup and day-to-day developer workflows.
+    icon: check
+  - name: Official Reference
+    description: Links point to the provider documentation, install page, or public source repository.
+    icon: check
+  - name: CLI Catalog Grouping
+    description: Grouped with other AI CLI tools for quick comparison and lookup.
+    icon: check
+similarTools:
+  - slug: auggie
+    name: Auggie
+    description: Auggie is another supported AI coding CLI.
+    stars: 0
+    addedDaysAgo: 0
+    verified: true
+    website: https://docs.augmentcode.com/cli/overview
+  - slug: autohand-code
+    name: Autohand Code
+    description: Autohand Code is another supported AI coding CLI.
+    stars: 0
+    addedDaysAgo: 0
+    verified: true
+    website: https://autohand.ai/code/
+  - slug: charm-crush
+    name: Charm Crush
+    description: Charm Crush is another supported AI coding CLI.
+    stars: 0
+    addedDaysAgo: 0
+    verified: true
+    website: https://github.com/charmbracelet/crush

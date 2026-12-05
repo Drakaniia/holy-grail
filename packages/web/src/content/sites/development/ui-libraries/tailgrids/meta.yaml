@@ -1,0 +1,78 @@
+slug: tailgrids
+name: TailGrids
+description: Tailwind CSS component and template library for dashboards, landing pages, and app UI.
+category: UI Library
+parentCategory: development
+subcategory: ui-libraries
+stars: 1609
+watchers: 18
+addedDaysAgo: 0
+license: MIT
+lastCommit: 20 hours ago
+lastRelease: 20 hours ago
+version: '@tailgrids/cli@1.4.2'
+contributors: 10
+commitsThisYear: 567
+releases: 11
+platforms:
+  - Web
+deployment:
+  - Cloud
+website: https://tailgrids.com/
+docs: https://tailgrids.com/components
+sourceCode: https://github.com/TailGrids/tailgrids
+icon: tailgrids
+verified: true
+featured: false
+tags:
+  - bookmark
+  - ui-libraries
+  - ui
+  - library
+atGlance: Tailwind components and templates for product pages and dashboards.
+fullDescription: >-
+  TailGrids is a Tailwind CSS component and template library covering dashboards, landing pages,
+  forms, and common application sections. It gives teams a broad catalog of UI patterns for rapid
+  page assembly.
+coreFeatures:
+  - name: Tailwind Components
+    description: Provides component patterns built around Tailwind CSS.
+    icon: check
+  - name: Dashboard Templates
+    description: Includes dashboard and application templates in addition to standalone UI pieces.
+    icon: check
+  - name: Page Sections
+    description: Covers product pages, forms, navigation, pricing, and other common sections.
+    icon: check
+additionalFeatures:
+  - name: Open Source Package
+    description: The linked GitHub repository provides source and activity stats.
+    icon: check
+  - name: Commercial Catalog
+    description: Useful for teams comparing free and paid Tailwind UI resources.
+    icon: check
+  - name: Rapid Layout Work
+    description: Helps assemble complete pages from a known component catalog.
+    icon: check
+similarTools:
+  - slug: ui-the-foundation-for-your-design-system-shadcn-ui
+    name: shadcn/ui
+    description: Copy-paste component system for building design systems with Radix UI and Tailwind CSS.
+    stars: 114722
+    addedDaysAgo: 0
+    verified: true
+    website: https://ui.shadcn.com/
+  - slug: motion
+    name: Motion
+    description: Production animation library for React, JavaScript, Vue, and motion-driven web interfaces.
+    stars: 32012
+    addedDaysAgo: 0
+    verified: true
+    website: https://motion.dev/
+  - slug: heroui
+    name: HeroUI
+    description: Modern React component library with accessible primitives, themes, and polished defaults.
+    stars: 29324
+    addedDaysAgo: 0
+    verified: true
+    website: https://www.heroui.com/

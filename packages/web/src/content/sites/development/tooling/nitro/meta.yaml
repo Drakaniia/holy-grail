@@ -1,0 +1,80 @@
+slug: nitro
+name: Nitro
+description: Runtime-agnostic server toolkit for full-stack Vite applications.
+category: Tooling
+parentCategory: development
+subcategory: tooling
+stars: 10943
+watchers: 43
+addedDaysAgo: 0
+license: Unknown
+lastCommit: 17 hours ago
+lastRelease: 11 days ago
+version: v3.0.260610-beta
+contributors: 364
+commitsThisYear: 371
+releases: 78
+platforms:
+  - Web
+  - Node.js
+  - Bun
+  - Deno
+deployment:
+  - Self-hosted
+  - Serverless
+  - Edge
+  - Cloud
+website: https://nitro.build/
+docs: https://nitro.build/docs
+sourceCode: https://github.com/nitrojs/nitro
+icon: nitro
+verified: true
+featured: false
+tags:
+  - development
+  - tooling
+  - vite
+  - server
+  - full-stack
+  - runtime
+atGlance: Production-ready server toolkit for Vite apps that can deploy across runtimes.
+fullDescription: Nitro is kept as a tooling resource for building and shipping software.
+coreFeatures:
+  - name: Developer Resource
+    description: Nitro is tracked as a tooling resource for building and shipping software.
+    icon: check
+  - name: Workflow Reference
+    description: The saved link keeps the resource close to related development material.
+    icon: check
+additionalFeatures:
+  - name: Sorted by Use Case
+    description: Grouped by learning, references, tooling, repositories, MCP, or monitoring.
+    icon: check
+  - name: Browser Ready
+    description: Available from the catalog without local setup.
+    icon: check
+  - name: Repeatable Lookup
+    description: Metadata and tags make the resource easy to find later.
+    icon: check
+similarTools:
+  - slug: vercel
+    name: Vercel
+    description: Platform for deploying frontend and serverless applications.
+    stars: 12500
+    addedDaysAgo: 0
+    verified: true
+    website: https://vercel.com/
+  - slug: deno
+    name: Deno Deploy
+    description: Runtime and deployment platform for modern JavaScript and TypeScript applications.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://deno.com/deploy
+  - slug: fly
+    name: Fly.io
+    description: Deploy app servers and full-stack applications close to users.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://fly.io/

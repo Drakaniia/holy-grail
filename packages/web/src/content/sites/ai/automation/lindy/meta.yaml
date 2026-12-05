@@ -1,0 +1,75 @@
+slug: lindy
+name: Lindy - Meet your first AI employee
+description: Lindy - Meet your first AI employee bookmarked for ai automation resources.
+category: AI Automation
+parentCategory: ai
+subcategory: automation
+stars: 0
+watchers: 0
+addedDaysAgo: 0
+license: Proprietary
+lastCommit: N/A
+lastRelease: N/A
+version: ''
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+deployment:
+  - Cloud
+website: https://www.lindy.ai/
+docs: https://www.lindy.ai/
+sourceCode: ''
+icon: lindy
+verified: false
+featured: false
+tags:
+  - bookmark
+  - ai
+  - automation
+atGlance: Lindy - Meet your first AI employee
+fullDescription: >-
+  Lindy - Meet your first AI employee is kept as an ai automation resource for AI-assisted
+  workflows.
+coreFeatures:
+  - name: AI Workflow Support
+    description: >-
+      Lindy - Meet your first AI employee is tracked as an ai automation resource for AI-assisted
+      workflows.
+    icon: check
+  - name: Direct Web Launch
+    description: The live product is available from the saved website link.
+    icon: check
+additionalFeatures:
+  - name: Cloud Access
+    description: Designed to be used through a hosted web experience.
+    icon: check
+  - name: Documentation Shortcut
+    description: Keeps the primary reference URL beside the tool.
+    icon: check
+  - name: Catalog Tags
+    description: Tagged by AI category and subcategory for browsing.
+    icon: check
+similarTools:
+  - slug: n8n
+    name: AI Workflow Automation Platform & Tools - n8n
+    description: AI Workflow Automation Platform & Tools - n8n bookmarked for ai automation resources.
+    stars: 188794
+    addedDaysAgo: 0
+    verified: true
+    website: https://n8n.io/
+  - slug: activepieces
+    name: AI-first automation for every team - Activepieces
+    description: AI-first automation for every team - Activepieces bookmarked for ai automation resources.
+    stars: 22267
+    addedDaysAgo: 0
+    verified: true
+    website: https://www.activepieces.com/
+  - slug: gumloop
+    name: Gumloop | AI Automation Framework
+    description: Gumloop | AI Automation Framework bookmarked for ai automation resources.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://www.gumloop.com/

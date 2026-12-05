@@ -1,0 +1,64 @@
+slug: dulo-gd
+name: Dulo
+description: Movie and TV show watch source with live TV.
+category: Movies
+parentCategory: watch
+subcategory: movies
+stars: 0
+watchers: 0
+addedDaysAgo: 0
+license: Proprietary
+lastCommit: Added Jul 30, 2026
+lastRelease: N/A
+version: ''
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+deployment:
+  - Cloud
+website: https://dulo.gd
+docs: https://dulo.gd
+sourceCode: ''
+icon: dulo-gd
+verified: false
+featured: false
+tags:
+  - bookmark
+  - watch
+  - movies
+  - streaming
+  - live-tv
+atGlance: Movie and TV watch bookmark with live TV.
+fullDescription: Dulo is a comprehensive streaming platform that offers movies, TV series, and live television channels in one place. Formerly dulo.tv, it features a clean, modern interface with minimal ads and an active community for updates.
+coreFeatures:
+  - name: Movies & TV Shows
+    description: Stream thousands of movies and TV series on demand.
+    icon: check
+  - name: Live TV Channels
+    description: Watch live television including sports, news, and entertainment channels.
+    icon: check
+additionalFeatures:
+  - name: Watch Collection
+    description: Grouped under Watch for movie and anime sources.
+    icon: check
+  - name: Catalog Tags
+    description: Tagged for watch, movie, streaming, and live TV search.
+    icon: check
+similarTools:
+  - slug: sflix
+    name: SFlix
+    description: Movie watch source bookmark for quick launch.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://sflix.app/home
+  - slug: 123movieslive
+    name: 123MoviesLive
+    description: Movie watch source bookmark for quick launch.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://123movieslive.top/home/
+

@@ -17,9 +17,7 @@ export default defineConfig([
     '**/dist/**',
     '**/dist-ssr/**',
     '**/coverage/**',
-    'supabase/functions/**',
-    'parse*.js',
-    'parse*.cjs',
+    'packages/supabase/functions/**',
   ]),
 
   {
@@ -33,7 +31,15 @@ export default defineConfig([
 
   {
     name: 'app/node-globals',
-    files: ['*.config.js', '**/*.cjs', 'scripts/**/*.js'],
+    files: [
+      '*.config.js',
+      '**/*.cjs',
+      'packages/web/scripts/**/*.js',
+      'packages/web/scripts/**/*.mjs',
+      'packages/mcp/scripts/**/*.{js,mjs}',
+      'packages/mcp/evals/**/*.{js,mjs}',
+      'packages/web/api/**/*.{js,mjs}',
+    ],
     languageOptions: {
       globals: {
         ...globals.node,

@@ -1,111 +1,94 @@
-# Holy Grail
+<p align="center">
+  <img src="packages/web/src/assets/readme.png" alt="Holy Grail" width="100%" />
+</p>
+<p align="center">
+  <a href="holy-grail-eta.vercel.app/sites"><strong>Visit the site »</strong></a>
+  <br />
+  <a href="#holy-grail-mcp"><strong>Holy Grail MCP</strong></a> ·
+  <a href="packages/docs/MCP-INTEGRATION.md"><strong>Integrations</strong></a> ·
+  <a href="#adding-content"><strong>Adding Content</strong></a> ·
+  <a href="packages/docs/GRAIL-CLI.md"><strong>grail-cli</strong></a> ·
+  <a href="packages/docs/DESIGN.md"><strong>Design System</strong></a> ·
+  <a href="packages/web/CHANGELOG.md"><strong>Changelog</strong></a>
+</p>
 
-A curated directory of development tools, AI platforms, and developer resources — built with Vue 3 and Tailwind.
+<p align="center">
+  <a href="https://github.com/Drakaniia/holy-grail/actions">
+    <img src="https://img.shields.io/github/actions/workflow/status/Drakaniia/holy-grail/ci.yml?branch=grail&style=flat&label=build&color=f59e0b" alt="Build status" />
+  </a>
+  <a href="https://github.com/Drakaniia/holy-grail/LICENSE">
+    <img src="https://img.shields.io/github/license/Drakaniia/holy-grail?style=flat&color=f59e0b" alt="License" />
+  </a>
+  <img src="https://img.shields.io/badge/Vue-3.5-4FC08D?style=flat&logo=vuedotjs&logoColor=white" alt="Vue 3" />
+  <img src="https://img.shields.io/badge/Bun-required-fbf0df?style=flat&logo=bun&logoColor=black" alt="Bun" />
+</p>
 
-## Tech Stack
+<br />
 
-- Vue 3 (Composition API + `<script setup>`)
-- Vite 8
-- TypeScript
-- Tailwind CSS 3
-- Pinia (state management)
-- Vue Router 5
-- Supabase (auth & submissions)
-- MDX (markdown components)
+## Introduction
 
-## Prerequisites
+Holy Grail is an open-source, handpicked directory of developer tools, AI platforms, browser extensions, and learning resources. Every entry is reviewed and enriched with live screenshots — built for developers who value signal over noise.
 
-- [Bun](https://bun.sh/) (package manager)
-- Node.js 24.x
-- Chrome or Edge (for site preview generation)
+Built with Vue 3, Vite 8, TypeScript, Tailwind CSS 4, Pinia, and Supabase.
 
-## Getting Started
+<br />
 
-```bash
-bun install
+## grail-cli (Skill Manager)
 
-bun dev
-```
-
-The dev server runs index generation scripts automatically before starting.
-
-## Available Scripts
-
-| Script | Description |
-|--------|-------------|
-| `bun dev` | Start dev server |
-| `bun run build` | Production build (includes type-check) |
-| `bun run preview` | Preview production build |
-| `bun run type-check` | Run vue-tsc --noEmit |
-| `bun lint` | Run oxlint then eslint |
-| `bun run format` | Format with prettier |
-| `bun run generate:skills` | Regenerate skills index |
-| `bun run generate:previews` | Capture missing site previews |
-| `bun run generate:previews:all` | Regenerate all previews |
-| `bun run import:bookmarks` | Import bookmarks |
-
-## Adding Sites
-
-Sites are defined as `meta.yaml` files under `src/content/sites/`. After adding a new site:
+Manage AI coding skills from **any computer** with one command:
 
 ```bash
-bun run scripts/generate-sites-index.js
-bun run scripts/generate-site-previews.js --slug <your-slug>
+npx grail add Drakaniia/skills --skill audit-codebase
 ```
 
-See [docs/ADDING-SITES.md](docs/ADDING-SITES.md) for full details.
+<br />
 
-## Adding Skills
+## Holy Grail MCP
 
-Skills are defined in `src/content/skills/`. After adding or editing:
+Expose the catalog to AI agents as read-only tools and resources — search sites,
+Chrome extensions, MCP servers, and skills; fetch full entries by slug; list by
+category; read entry resources. Same search quality as the site.
 
 ```bash
-bun run generate:skills
+bunx holy-grail-mcp                 # stdio (Claude Code, opencode, Cursor, Windsurf)
+TRANSPORT=http bunx holy-grail-mcp  # streamable HTTP on http://127.0.0.1:3000/mcp
 ```
 
-See [docs/ADDING-SKILLS.md](docs/ADDING-SKILLS.md) for full details.
+Remote endpoint (streamable HTTP, stateless): `https://holy-grail-eta.vercel.app/mcp` — deployed
+with the site. No auth, public read-only.
 
-## Site Previews
+Full docs: [`packages/mcp/README.md`](packages/mcp/README.md) · Client setup for Claude Code, Cursor,
+Windsurf, opencode, and Claude Desktop: [`packages/docs/MCP-INTEGRATION.md`](packages/docs/MCP-INTEGRATION.md)
 
-Previews are static WebP files generated with Puppeteer. Output goes to:
+<br />
 
-- `public/previews/<slug>.webp` — full size (960×600)
-- `public/previews/<slug>-sm.webp` — thumbnail (480×300)
-- `src/content/site-previews.json` — must be committed
+## Adding Content
 
-Set `PREVIEW_BROWSER_PATH` to override the auto-detected Chrome/Edge path.
+Sites and extensions are defined as `meta.yaml` files under `packages/web/src/content/`. Skills are managed via the grail CLI.
 
-## Architecture
+```bash
+bun run update:registry     # refresh the skills registry (skills are runtime data, not YAML content)
+bun run generate:previews   # after adding a site (captures screenshot, writes into the previews submodule)
 
-```
-src/
-├── components/       # Vue components
-├── composables/      # Composition functions
-├── content/
-│   ├── sites/        # Site meta.yaml files
-│   └── skills/       # Skill meta.yaml files
-├── pages/            # Route components
-├── stores/           # Pinia stores
-│   ├── sites.ts
-│   ├── skills.ts
-│   ├── auth.ts       # Supabase auth
-│   └── admin.ts      # Admin functionality
-├── types/            # TypeScript interfaces
-└── main.ts           # App entry
+Previews are committed automatically by the pre-commit hook (`bun run sync:previews`
+commits + pushes `packages/web/public/previews` to the `holy-grail-assets` submodule repo and stages
+the gitlink).
 ```
 
-## Design
+Full guides: [`packages/docs/ADDING-SITES.md`](packages/docs/ADDING-SITES.md) · [`packages/docs/GRAIL-CLI.md`](packages/docs/GRAIL-CLI.md) · [`packages/docs/ADDING-EXTENSIONS.md`](packages/docs/ADDING-EXTENSIONS.md)
 
-Inspired by Vercel's design language — stark black-and-ink on near-white canvas with multi-color mesh gradients. See [DESIGN.md](DESIGN.md) for full design system.
+<br />
 
-## Deployment
+## Contributing
 
-Deployed to Vercel as a SPA. All routes rewrite to `index.html`.
+Pull requests are welcome. For larger changes, open an issue first.
 
-## CI/CD
+CI runs `type-check → lint → build → mcp tests → format:check` on every push to `grail`.
 
-CI runs on push/PR to the `grail` branch:
+<br />
 
-1. `type-check` — vue-tsc --noEmit
-2. `lint` — oxlint then eslint
-3. `build` — production build
+---
+
+<p align="center">
+  Made with ❤️ by <a href="https://github.com/Drakaniia">Drakaniia</a>
+</p>

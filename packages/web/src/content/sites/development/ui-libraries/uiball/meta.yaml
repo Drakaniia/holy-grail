@@ -1,0 +1,78 @@
+slug: uiball
+name: UI Ball
+description: Loader and animation components for lightweight web loading states.
+category: UI Library
+parentCategory: development
+subcategory: ui-libraries
+stars: 2179
+watchers: 5
+addedDaysAgo: 0
+license: MIT
+lastCommit: 8 months ago
+lastRelease: No releases
+version: ''
+contributors: 3
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+deployment:
+  - Cloud
+website: https://uiball.com/
+docs: https://uiball.com/
+sourceCode: https://github.com/GriffinJohnston/ldrs
+icon: uiball
+verified: true
+featured: false
+tags:
+  - bookmark
+  - ui-libraries
+  - ui
+  - library
+atGlance: Small animated loaders for web interfaces and loading states.
+fullDescription: >-
+  UI Ball is a loader-focused UI resource for adding lightweight animated loading indicators to web
+  interfaces. The catalog tracks the ldrs repository that powers the current loader implementation
+  and package activity.
+coreFeatures:
+  - name: Loader Components
+    description: Provides animated indicators for loading, waiting, and async interface states.
+    icon: check
+  - name: Lightweight Usage
+    description: Designed as small UI pieces rather than a broad component framework.
+    icon: check
+  - name: Web Component Direction
+    description: The active ldrs source focuses on reusable loader elements for modern web apps.
+    icon: check
+additionalFeatures:
+  - name: Open Source Source
+    description: GitHub stats come from the linked ldrs implementation repository.
+    icon: check
+  - name: Drop-In UI
+    description: Useful for quickly adding polished loading states to product interfaces.
+    icon: check
+  - name: Animation Reference
+    description: Helpful for comparing loader motion and visual treatment.
+    icon: check
+similarTools:
+  - slug: ui-the-foundation-for-your-design-system-shadcn-ui
+    name: shadcn/ui
+    description: Copy-paste component system for building design systems with Radix UI and Tailwind CSS.
+    stars: 114722
+    addedDaysAgo: 0
+    verified: true
+    website: https://ui.shadcn.com/
+  - slug: motion
+    name: Motion
+    description: Production animation library for React, JavaScript, Vue, and motion-driven web interfaces.
+    stars: 32012
+    addedDaysAgo: 0
+    verified: true
+    website: https://motion.dev/
+  - slug: heroui
+    name: HeroUI
+    description: Modern React component library with accessible primitives, themes, and polished defaults.
+    stars: 29324
+    addedDaysAgo: 0
+    verified: true
+    website: https://www.heroui.com/
