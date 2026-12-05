@@ -280,12 +280,7 @@
     "description": "A light-weight and powerful meta-prompting, context engineering and spec-driven development system for Claude Code by TÂCHES.",
     "category": "JavaScript",
     "parentCategory": "skills",
-    "tags": [
-      "claude-code",
-      "context-engineering",
-      "meta-prompting",
-      "spec-driven-development"
-    ],
+    "tags": ["claude-code", "context-engineering", "meta-prompting", "spec-driven-development"],
     "views": 0,
     "uses": 0,
     "stars": 64156,
@@ -340,14 +335,7 @@
     "description": "Skills for Designers and Engineers.",
     "category": "Markdown",
     "parentCategory": "skills",
-    "tags": [
-      "agent-skills",
-      "animation",
-      "claude-code",
-      "codex",
-      "cursor",
-      "design-engineering"
-    ],
+    "tags": ["agent-skills", "animation", "claude-code", "codex", "cursor", "design-engineering"],
     "views": 0,
     "uses": 0,
     "stars": 56188,
@@ -489,12 +477,7 @@
     "description": "An agent skill for creating detailed, interactive isometric illustrations of real-world machines and complex systems. Generates polished SVGs with optional WebGL shaders and 3D effects.",
     "category": "JavaScript",
     "parentCategory": "skills",
-    "tags": [
-      "agent-skill",
-      "open-source",
-      "svg",
-      "vizualization"
-    ],
+    "tags": ["agent-skill", "open-source", "svg", "vizualization"],
     "views": 0,
     "uses": 0,
     "stars": 26794,
@@ -517,11 +500,7 @@
     "description": "Agent Skills for Google products and technologies",
     "category": "Python",
     "parentCategory": "skills",
-    "tags": [
-      "google",
-      "googlecloud",
-      "skills"
-    ],
+    "tags": ["google", "googlecloud", "skills"],
     "views": 0,
     "uses": 0,
     "stars": 23958,
