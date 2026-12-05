@@ -2,12 +2,15 @@
 // evals/questions.json deterministically using the server's tools, and compares
 // against the expected answer. Exits non-zero on any mismatch.
 //
-// Run: bun mcp/evals/run-evals.ts   (requires `bun run build:mcp` first)
+// Then runs the protocol contract checks in evals/contract.ts.
+//
+// Run: bun packages/mcp/evals/run-evals.ts   (requires `bun run build:mcp` first)
 
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
+import { runContract } from './contract.js'
 import pairs from './questions.json' with { type: 'json' }
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -156,10 +159,18 @@ async function main(): Promise<void> {
     }
   }
 
+  // The HTTP handler runs in-process, so pin it to the snapshot too.
+  process.env.HOLY_GRAIL_LIVE = '0'
+  const { handleWebRequest } = await import('../dist/http.js')
+  const contractFailures = await runContract(client, handleWebRequest)
+
   await client.close()
 
   console.log(`\nEvals: ${passed}/${pairs.length} passed`)
-  if (passed !== pairs.length) process.exit(1)
+  console.log(
+    `Contract: ${contractFailures === 0 ? 'all checks passed' : `${contractFailures} failed`}`,
+  )
+  if (passed !== pairs.length || contractFailures > 0) process.exit(1)
 }
 
 await main()
