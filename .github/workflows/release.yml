@@ -192,9 +192,15 @@ jobs:
         run: bun run --cwd packages/core build
 
       # prepublishOnly runs the full build:mcp (tsc → snapshot → bundles).
+      # Skips an already-published version so a re-run can retry the registry step.
       - name: Publish to npm
         working-directory: packages/mcp
-        run: npm publish --access public
+        run: |
+          if npm view "holy-grail-mcp@$(jq -r .version package.json)" version >/dev/null 2>&1; then
+            echo "holy-grail-mcp@$(jq -r .version package.json) already on npm; skipping"
+          else
+            npm publish --access public
+          fi
 
       - name: Install cosign
         uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
@@ -217,9 +223,15 @@ jobs:
 
       - name: Publish to MCP Registry
         working-directory: packages/mcp
+        # The registry checks the npm version exists, which can lag the publish by minutes.
         run: |
           ./mcp-publisher login github-oidc
-          ./mcp-publisher publish
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            ./mcp-publisher publish && exit 0
+            echo "attempt $attempt failed; retrying in 30s"
+            sleep 30
+          done
+          exit 1
 
   create-release:
     needs: [context, validate, build-binaries]
