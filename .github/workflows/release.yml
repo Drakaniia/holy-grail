@@ -5,6 +5,7 @@ on:
     tags:
       - 'v*'
       - 'packages/*/v*'
+      - 'holy-grail-mcp-v*' # release-please component tag
   workflow_dispatch:
     inputs:
       tag:
@@ -24,18 +25,25 @@ jobs:
       is_mcp: ${{ steps.detect.outputs.is_mcp }}
       is_root: ${{ steps.detect.outputs.is_root }}
       tag: ${{ steps.detect.outputs.tag }}
+      # release-please already created the GitHub Release for its own tags.
+      has_release: ${{ steps.detect.outputs.has_release }}
     steps:
       - name: Detect package from tag
         id: detect
         run: |
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          if [[ "$TAG" == holy-grail-mcp-v* ]]; then
+            echo "has_release=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_release=false" >> "$GITHUB_OUTPUT"
+          fi
 
           if [[ "$TAG" == packages/cli/* ]]; then
             echo "is_cli=true" >> "$GITHUB_OUTPUT"
             echo "is_mcp=false" >> "$GITHUB_OUTPUT"
             echo "is_root=false" >> "$GITHUB_OUTPUT"
-          elif [[ "$TAG" == packages/mcp/* ]]; then
+          elif [[ "$TAG" == packages/mcp/* || "$TAG" == holy-grail-mcp-v* ]]; then
             echo "is_cli=false" >> "$GITHUB_OUTPUT"
             echo "is_mcp=true" >> "$GITHUB_OUTPUT"
             echo "is_root=false" >> "$GITHUB_OUTPUT"
@@ -181,7 +189,7 @@ jobs:
         shell: bash
         run: |
           TAG="${{ needs.context.outputs.tag }}"
-          VERSION="${TAG##*/v}"
+          VERSION="${TAG##*v}" # packages/mcp/vX.Y.Z or holy-grail-mcp-vX.Y.Z
           cd packages/mcp
           test "$(jq -r .version package.json)" = "$VERSION"
           test "$(jq -r .version server.json)" = "$VERSION"
@@ -223,7 +231,7 @@ jobs:
 
   create-release:
     needs: [context, validate, build-binaries]
-    if: always() && needs.context.result == 'success' && needs.validate.result == 'success' && (needs.build-binaries.result == 'success' || needs.build-binaries.result == 'skipped')
+    if: always() && needs.context.outputs.has_release != 'true' && needs.context.result == 'success' && needs.validate.result == 'success' && (needs.build-binaries.result == 'success' || needs.build-binaries.result == 'skipped')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout exact tag
