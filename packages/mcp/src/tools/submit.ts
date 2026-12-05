@@ -17,6 +17,7 @@ import { catalogEntries, type CatalogEntry } from '../catalog.js'
 import { DEFAULT_SITE_URL, DEFAULT_SUPABASE_URL, SUBMIT_TIMEOUT_MS } from '../constants.js'
 import { ensureCatalog } from '../data.js'
 import { fail, ok } from './common.js'
+import { submitOutput } from './output-schemas.js'
 
 /** Must stay in sync with CATEGORIES in packages/supabase/functions/submit-tool/index.ts. */
 export const SUBMISSION_CATEGORIES = [
@@ -246,6 +247,7 @@ Returns:
             .describe('Best-fitting catalog category, e.g. "Development - Tooling"'),
         })
         .strict(),
+      outputSchema: submitOutput,
       annotations: { ...WRITE_ANNOTATIONS, title: 'Suggest a Site' },
     },
     async (params) =>
@@ -296,6 +298,7 @@ Returns:
             .describe('Notable tool names, e.g. ["query", "list_tables"]'),
         })
         .strict(),
+      outputSchema: submitOutput,
       annotations: { ...WRITE_ANNOTATIONS, title: 'Suggest an MCP Server' },
     },
     async (params) =>

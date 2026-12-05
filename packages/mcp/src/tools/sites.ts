@@ -6,6 +6,7 @@ import { LIST_DEFAULT_LIMIT, LIST_MAX_LIMIT } from '../constants.js'
 import { ensureCatalog, loadPreviews, loadSites } from '../data.js'
 import { formatSite, formatSiteList, previewToPayload } from '../format.js'
 import { buildResponse, notFound, page, responseFormatSchema } from './common.js'
+import { listOutput, siteOutput } from './output-schemas.js'
 
 const GetSiteInputSchema = z
   .object({
@@ -68,6 +69,7 @@ Examples:
 Error Handling:
   - "No site with slug 'X'. Use search or list_sites to find valid slugs."`,
       inputSchema: GetSiteInputSchema,
+      outputSchema: siteOutput,
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,
@@ -106,6 +108,7 @@ Examples:
   - "What sites are under AI?" -> parentCategory="ai"
   - Use get_site for full record details.`,
       inputSchema: ListSitesInputSchema,
+      outputSchema: listOutput,
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,

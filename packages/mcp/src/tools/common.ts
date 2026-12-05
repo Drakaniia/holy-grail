@@ -56,16 +56,48 @@ export function page<T>(sorted: T[], offset: number, limit: number): PageMeta {
   }
 }
 
-/** Drops verbose fields (deployCompose, fullDescription) so JSON stays valid and bounded. */
+/** Drops verbose fields (deployCompose, fullDescription) so JSON stays valid and bounded;
+ * pages still over the limit lose trailing rows (see shrinkPage). */
 const SLIM_REPLACER = (key: string, value: unknown): unknown =>
   key === 'deployCompose' || key === 'fullDescription' ? undefined : value
 
+type Paged = PageMeta & Record<string, unknown>
+
+/** The row array of a paged payload ({ ...PageMeta, items | results }), if any. */
+function pageRowsKey(payload: unknown): 'items' | 'results' | undefined {
+  if (payload === null || typeof payload !== 'object' || !('offset' in payload)) return undefined
+  if (Array.isArray((payload as Paged).items)) return 'items'
+  if (Array.isArray((payload as Paged).results)) return 'results'
+  return undefined
+}
+
+/** Drops trailing rows until the page fits, keeping has_more/next_offset truthful. */
+function shrinkPage(payload: Paged, key: 'items' | 'results'): Paged {
+  const rows = payload[key] as unknown[]
+  let fitted = payload
+  for (let keep = rows.length - 1; keep >= 1; keep--) {
+    const end = payload.offset + keep
+    fitted = {
+      ...payload,
+      [key]: rows.slice(0, keep),
+      count: keep,
+      has_more: end < payload.total,
+      next_offset: end < payload.total ? end : null,
+    }
+    if (JSON.stringify(fitted).length <= CHARACTER_LIMIT) break
+  }
+  return fitted
+}
+
 function buildJsonResponse(payload: unknown): CallToolResult {
   let text = JSON.stringify(payload, null, 2)
-  let trimmed = payload
-  if (text.length > CHARACTER_LIMIT) {
-    trimmed = JSON.parse(JSON.stringify(payload, SLIM_REPLACER))
-    text = JSON.stringify(trimmed, null, 2)
+  if (text.length <= CHARACTER_LIMIT) return ok(text, payload)
+  let trimmed: unknown = JSON.parse(JSON.stringify(payload, SLIM_REPLACER))
+  text = JSON.stringify(trimmed)
+  const key = pageRowsKey(trimmed)
+  if (text.length > CHARACTER_LIMIT && key) {
+    trimmed = shrinkPage(trimmed as Paged, key)
+    text = JSON.stringify(trimmed)
   }
   return ok(text, trimmed)
 }

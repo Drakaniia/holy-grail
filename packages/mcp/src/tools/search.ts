@@ -13,6 +13,7 @@ import { ensureCatalog } from '../data.js'
 import { formatSearchResults } from '../format.js'
 import { searchCatalog } from '../search.js'
 import { buildResponse } from './common.js'
+import { searchOutput } from './output-schemas.js'
 
 const SearchInputSchema = z
   .object({
@@ -74,6 +75,7 @@ Examples:
   - "Find a backend platform" -> query="backend platform" (top result: appwrite)
   - Don't use for fetching full records — use get_site / get_mcp_server / get_skill / get_extension instead.`,
       inputSchema: SearchInputSchema,
+      outputSchema: searchOutput,
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,

@@ -6,6 +6,7 @@ import { LIST_DEFAULT_LIMIT, LIST_MAX_LIMIT } from '../constants.js'
 import { ensureCatalog, loadExtensions } from '../data.js'
 import { formatExtension, formatExtensionList } from '../format.js'
 import { buildResponse, notFound, page, responseFormatSchema } from './common.js'
+import { extensionOutput, listOutput } from './output-schemas.js'
 
 const GetExtensionInputSchema = z
   .object({
@@ -67,6 +68,7 @@ Examples:
 Error Handling:
   - "No extension with slug 'X'. Use search or list_extensions to find valid slugs."`,
       inputSchema: GetExtensionInputSchema,
+      outputSchema: extensionOutput,
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,
@@ -103,6 +105,7 @@ Examples:
   - "What extensions are for developers?" -> parentCategory="developer-tools"
   - Use get_extension for full record details.`,
       inputSchema: ListExtensionsInputSchema,
+      outputSchema: listOutput,
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,
