@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/Drakaniia/holy-grail/compare/holy-grail-mcp-v1.4.0...holy-grail-mcp-v1.5.0) (2026-12-05)
+
+
+### Features
+
+* **mcp:** make holy-grail-mcp registry-ready ([#271](https://github.com/Drakaniia/holy-grail/issues/271)) ([b4d4e9e](https://github.com/Drakaniia/holy-grail/commit/b4d4e9edd754d6b86ddf55930dd8d5ec69d82ec1))
+
 ## [1.4.0](https://github.com/Drakaniia/holy-grail/compare/holy-grail-mcp-v1.3.0...holy-grail-mcp-v1.4.0) (2026-11-12)
 
 
