@@ -63,13 +63,23 @@ function isOriginAllowed(origin: string): boolean {
   }
 }
 
+// Vercel sets x-real-ip to the connecting client and overwrites any inbound
+// value, so it is trusted only there. Elsewhere (local dev) the submitter's own
+// IP already reaches Supabase directly.
+function clientIp(request: Request): string | undefined {
+  return process.env.VERCEL ? request.headers.get('x-real-ip')?.trim() || undefined : undefined
+}
+
+// CORS is only for allowlisted browser origins. Non-browser clients send no
+// Origin and need no CORS headers; foreign origins get none (and a 403 on POST).
 function corsHeaders(request: Request): Record<string, string> {
   const origin = request.headers.get('origin')
+  if (!origin || !isOriginAllowed(origin)) return { vary: 'origin' }
   return {
-    'access-control-allow-origin': origin ?? '*',
+    'access-control-allow-origin': origin,
     'access-control-allow-methods': 'POST, OPTIONS',
     'access-control-allow-headers':
-      'content-type, accept, mcp-protocol-version, mcp-method, mcp-name, authorization',
+      'content-type, accept, mcp-protocol-version, mcp-method, mcp-name',
     'access-control-max-age': '86400',
     vary: 'origin',
   }
@@ -193,7 +203,7 @@ export async function handleWebRequest(request: Request): Promise<Response> {
   }
 
   // Fresh transport + server per request: stateless, no session store.
-  const server = createServer({ transport: 'http' })
+  const server = createServer({ transport: 'http', clientIp: clientIp(request) })
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true,
