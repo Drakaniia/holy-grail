@@ -9,6 +9,9 @@ Agents can search and browse the live catalog, fetch full records, download and
 install skills, and suggest new entries. Suggestions go to a moderated queue, so
 nothing in the catalog changes without review. No account or API key is needed.
 
+Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Drakaniia/holy-grail-mcp)
+as `io.github.Drakaniia/holy-grail-mcp`.
+
 ## Install & run
 
 ```bash
@@ -161,6 +164,7 @@ data. `get_stats` reports `data.source`, `fetchedAt` and `lastError`.
 | `HOLY_GRAIL_SUPABASE_URL` | Supabase project hosting `submit-tool` |
 | `HOLY_GRAIL_SUPABASE_KEY` | Optional publishable key sent with submissions |
 | `HOLY_GRAIL_SUBMIT_ORIGIN` | Origin presented to `submit-tool`'s allowlist (default: the public site) |
+| `HOLY_GRAIL_PROXY_SECRET` | Hosted only: shared secret (same value as `MCP_PROXY_SECRET` on Supabase) that lets `submit-tool` rate-limit on the end user's IP instead of Vercel's |
 
 Preview URLs are absolute when `HOLY_GRAIL_BASE_URL` is set, else relative paths.
 
@@ -172,10 +176,13 @@ Preview URLs are absolute when `HOLY_GRAIL_BASE_URL` is set, else relative paths
   lives in the body — the official SDK client sends no header on the first
   POST) and `Accept: application/json, text/event-stream`.
 - `Mcp-Method` / `Mcp-Name` are validated when present (forward-compat with the
-  2026-07-28 spec revision; the official SDK client does not emit them).
+  2026-07-28 spec revision; the official SDK client does not emit them):
+  `Mcp-Method` must equal the body method, `Mcp-Name` the body's `params.name`
+  (tools, prompts) or `params.uri` (resources). Mismatch → `400`.
 - Origin allowlist (DNS-rebinding protection): absent Origin → allow; unknown
-  Origin → `403`. Defaults to `https://holy-grail-eta.vercel.app` + localhost; override with
-  `HOLY_GRAIL_ALLOWED_ORIGINS` (comma-separated, `*` to allow all).
+  Origin → `403`. Defaults to the two `holy-grail` Vercel origins + localhost; override with
+  `HOLY_GRAIL_ALLOWED_ORIGINS` (comma-separated, `*` to allow all). CORS headers
+  go only to allowlisted origins.
 - Unknown RPC methods → `404` JSON-RPC `-32601`; non-POST → `405`.
 
 ## Development
@@ -185,7 +192,7 @@ bun run --cwd packages/mcp build        # tsc → dist/ + data snapshot + bundle
 bun run --cwd packages/mcp snapshot     # copy generated indexes into data/ (needs dist/)
 bun test packages/mcp/evals/search-corpus.test.ts   # pinned search corpus (port fidelity)
 bun run --cwd packages/web test:mcp-mirror          # SPA useSmartSearch vs port parity
-bun packages/mcp/evals/run-evals.ts     # 10-question read-only eval suite
+bun packages/mcp/evals/run-evals.ts     # 10-question eval suite + protocol contract checks
 ```
 
 Repo scripts: `bun run build:mcp`, `bun run test:mcp-search`,
@@ -193,11 +200,17 @@ Repo scripts: `bun run build:mcp`, `bun run test:mcp-search`,
 
 ## Publishing
 
-```bash
-bun run build:mcp          # build + snapshot data
-cd packages/mcp && npm publish      # publishes holy-grail-mcp (bin: holy-grail-mcp)
-```
+Automated. Merging the release-please PR tags `packages/mcp/vX.Y.Z`, and the
+`publish-mcp` job in `.github/workflows/release.yml` then:
 
-The `prepublishOnly` hook re-runs build + snapshot. Published unscoped (the
-`@holy-grail` npm scope is unclaimed); switch to a scoped name once the org
-exists.
+1. checks that `package.json`, `server.json` and the tag agree,
+2. runs `npm publish` via npm trusted publishing (OIDC, provenance; no token),
+3. publishes `server.json` to the MCP Registry with `mcp-publisher login github-oidc`.
+
+release-please bumps the version in `package.json`, `server.json` and
+`src/constants.ts` together. `mcpName` in `package.json` must equal `name` in
+`server.json`. The npm trusted publisher is bound to `release.yml`; renaming the
+workflow breaks publishing.
+
+Published unscoped (the `@holy-grail` npm scope is unclaimed). `@holy-grail/core`
+is a devDependency because esbuild inlines it into `dist/index.js`.
