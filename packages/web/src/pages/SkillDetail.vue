@@ -48,6 +48,8 @@ const backRoute = computed(() => {
 
 const installCommand = computed(() => {
   if (!skill.value) return ''
+  // List entries are whole repos (no per-skill path), so install the repo itself.
+  if (!skill.value.skillPath) return `npx grail add ${skill.value.repoLink}`
   return `npx grail add ${skill.value.repoLink} --skill ${skill.value.slug}`
 })
 

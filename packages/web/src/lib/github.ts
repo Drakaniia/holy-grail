@@ -42,7 +42,7 @@ export async function fetchSkillContent(
         `.claude/skills/${skillPath}/SKILL.md`,
         skillPath,
       ]
-    : ['SKILL.md']
+    : ['SKILL.md', 'README.md']
 
   // Also try root level for single-skill repos
   if (skillPath) {

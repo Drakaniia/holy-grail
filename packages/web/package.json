@@ -15,6 +15,7 @@
     "generate:previews:refresh": "bun run generate && bun run scripts/previews/generate-site-previews.js --refresh",
     "sync:previews": "bun run scripts/build/sync-previews.js",
     "update:registry": "bun run scripts/build/update-registry.js",
+    "update:skills-list": "bun run scripts/build/generate-skills-list.js && prettier --write public/content/skills-list.json",
     "review:previews": "python scripts/previews/review-site-previews.py",
     "import:bookmarks": "bun run scripts/enrichment/import-bookmarks.js",
     "test:mcp-mirror": "vitest run tests/mcp-search-mirror.test.ts"

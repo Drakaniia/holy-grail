@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Code2, Eye } from 'lucide-vue-next'
+import { Code2, Eye, Star } from 'lucide-vue-next'
 import BookmarkButton from '@/components/bookmarks/BookmarkButton.vue'
 import type { Skill } from '@/stores/skills'
 import { formatNumber } from '@/lib/format'
@@ -116,9 +116,14 @@ function getAuthorColor(name: string): string {
 
       <!-- Stats row (hidden when no data) -->
       <div
-        v-if="skill.views > 0 || skill.uses > 0"
+        v-if="skill.views > 0 || skill.uses > 0 || skill.stars"
         class="flex items-center gap-3 text-xs text-gray-500"
       >
+        <div v-if="skill.stars" class="flex items-center gap-1">
+          <Star class="h-3.5 w-3.5" />
+          <span>{{ formatNumber(skill.stars) }}</span>
+        </div>
+        <span v-if="skill.language" class="font-mono text-[11px]">{{ skill.language }}</span>
         <div v-if="skill.views > 0" class="flex items-center gap-1">
           <Eye class="h-3.5 w-3.5" />
           <span>{{ formatNumber(skill.views) }}</span>
