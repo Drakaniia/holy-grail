@@ -23,35 +23,35 @@ const ALLOWED_ORIGINS = (process.env.HOLY_GRAIL_ALLOWED_ORIGINS ?? DEFAULT_ALLOW
 // Local hosts allowed regardless of port (MCP Inspector, local tooling).
 const ALLOWED_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]'])
 
-const KNOWN_MCP_METHODS = new Set([
-  'initialize',
-  'ping',
-  'tools/list',
-  'tools/call',
-  'resources/list',
-  'resources/templates/list',
-  'resources/read',
-  'prompts/list',
-  'prompts/get',
-  'completion/complete',
-  'logging/setLevel',
-  'notifications/initialized',
-])
+// Mcp-Name carries the target of these methods: params.name for tools/prompts,
+// params.uri for resources.
+const MCP_NAME_PARAM: Record<string, 'name' | 'uri'> = {
+  'tools/call': 'name',
+  'prompts/get': 'name',
+  'resources/read': 'uri',
+}
 
-const MCp_NAME_METHODS = new Set(['tools/call', 'resources/read', 'prompts/get'])
+/** First message of a (possibly batch) JSON-RPC body, if it is an object. */
+function firstMessage(body: unknown): Record<string, unknown> | undefined {
+  const first = Array.isArray(body) ? body[0] : body
+  return first !== null && typeof first === 'object'
+    ? (first as Record<string, unknown>)
+    : undefined
+}
 
 /** Extracts the JSON-RPC method from a (possibly batch) request body. */
 function jsonRpcMethod(body: unknown): string | undefined {
-  const first = Array.isArray(body) ? body[0] : body
-  if (
-    first !== null &&
-    typeof first === 'object' &&
-    'method' in first &&
-    typeof first.method === 'string'
-  ) {
-    return first.method
-  }
-  return undefined
+  const method = firstMessage(body)?.method
+  return typeof method === 'string' ? method : undefined
+}
+
+/** The name/uri Mcp-Name must equal for this body, or undefined if the method has none. */
+function jsonRpcTargetName(body: unknown, method: string | undefined): string | undefined {
+  const key = method ? MCP_NAME_PARAM[method] : undefined
+  const params = firstMessage(body)?.params
+  if (!key || params === null || typeof params !== 'object') return undefined
+  const value = (params as Record<string, unknown>)[key]
+  return typeof value === 'string' ? value : undefined
 }
 
 function isOriginAllowed(origin: string): boolean {
@@ -170,17 +170,26 @@ export async function handleWebRequest(request: Request): Promise<Response> {
     }
   }
 
+  // Routing headers must agree with the body; unknown methods fall through to
+  // the SDK, which answers with JSON-RPC -32601.
   const methodHeader = request.headers.get('mcp-method')
-  if (methodHeader && !KNOWN_MCP_METHODS.has(methodHeader)) {
-    return jsonError(400, `HeaderMismatch: unknown Mcp-Method '${methodHeader}'`, request)
-  }
-  const nameHeader = request.headers.get('mcp-name')
-  if (nameHeader && !MCp_NAME_METHODS.has(nameHeader)) {
+  if (methodHeader && methodHeader !== method) {
     return jsonError(
       400,
-      `HeaderMismatch: invalid Mcp-Name '${nameHeader}' (allowed: tools/call, resources/read, prompts/get)`,
+      `HeaderMismatch: Mcp-Method '${methodHeader}' does not match body method '${method ?? ''}'`,
       request,
     )
+  }
+  const nameHeader = request.headers.get('mcp-name')
+  if (nameHeader) {
+    const target = jsonRpcTargetName(parsedBody, method)
+    if (nameHeader !== target) {
+      return jsonError(
+        400,
+        `HeaderMismatch: Mcp-Name '${nameHeader}' does not match the request body target '${target ?? ''}'`,
+        request,
+      )
+    }
   }
 
   // Fresh transport + server per request: stateless, no session store.
