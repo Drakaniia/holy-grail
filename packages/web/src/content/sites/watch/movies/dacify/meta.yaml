@@ -1,0 +1,71 @@
+slug: dacify
+name: Dacify
+description: Stream movies and TV shows online with trending discovery and personal watchlists.
+category: Movies
+parentCategory: watch
+subcategory: movies
+stars: 0
+watchers: 0
+addedDaysAgo: 0
+license: Proprietary
+lastCommit: N/A
+lastRelease: N/A
+version: ''
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+deployment:
+  - Cloud
+website: https://dacify.net
+docs: https://dacify.net
+sourceCode: ''
+icon: dacify
+verified: false
+featured: false
+tags:
+  - bookmark
+  - watch
+  - movies
+  - streaming
+atGlance: Movie and TV show streaming and watchlist platform.
+fullDescription: >-
+  Dacify is a web-based movie and TV show streaming platform for discovering
+  trending titles, browsing episodes, and saving personal watchlists.
+coreFeatures:
+  - name: Movie & TV Discovery
+    description: Browse trending films, series lists, and episode catalogs.
+    icon: sparkles
+  - name: Watchlist Tracking
+    description: Save movies and shows to a personal watchlist for later viewing.
+    icon: check
+additionalFeatures:
+  - name: Watch Collection
+    description: Grouped under Watch for movie and streaming sources.
+    icon: layers
+  - name: Direct Web Launch
+    description: Opens the streaming site directly from the catalog entry.
+    icon: rocket
+similarTools:
+  - slug: sflix
+    name: SFlix
+    description: Movie watch source bookmark for quick launch.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://sflix.app/home
+  - slug: movies2watch
+    name: Movies2Watch
+    description: Movie watch source bookmark for quick launch.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://movies2watch.watch/home/
+  - slug: nextflicks
+    name: NextFlicks
+    description: Movie watch source bookmark for quick launch.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://nextflicks.link
