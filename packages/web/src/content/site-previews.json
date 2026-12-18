@@ -73,6 +73,15 @@
     "bytes": 13162,
     "fallback": true
   },
+  "affectui": {
+    "image": "/previews/affectui.webp",
+    "small": "/previews/affectui-sm.webp",
+    "sourceUrl": "https://www.affectui.com/",
+    "capturedAt": "2026-12-07T15:31:22.186Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 18998
+  },
   "agencygallery": {
     "image": "/previews/agencygallery.webp",
     "small": "/previews/agencygallery-sm.webp",
@@ -572,15 +581,6 @@
     "height": 600,
     "bytes": 6534
   },
-  "build": {
-    "image": "/previews/build.webp",
-    "small": "/previews/build-sm.webp",
-    "sourceUrl": "https://build.nvidia.com/",
-    "capturedAt": "2026-07-09T10:32:02.783Z",
-    "width": 960,
-    "height": 600,
-    "bytes": 28594
-  },
   "buildship": {
     "image": "/previews/buildship.webp",
     "small": "/previews/buildship-sm.webp",
@@ -707,6 +707,16 @@
     "width": 960,
     "height": 600,
     "bytes": 48688
+  },
+  "cinemode": {
+    "image": "/previews/cinemode.webp",
+    "small": "/previews/cinemode-sm.webp",
+    "sourceUrl": "https://cinemode.fun/",
+    "capturedAt": "2026-12-18T05:14:30.466Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 8780,
+    "fallback": true
   },
   "claude": {
     "image": "/previews/claude.webp",
@@ -1007,6 +1017,15 @@
     "width": 960,
     "height": 600,
     "bytes": 30804
+  },
+  "dacify": {
+    "image": "/previews/dacify.webp",
+    "small": "/previews/dacify-sm.webp",
+    "sourceUrl": "https://dacify.net/",
+    "capturedAt": "2026-12-18T05:14:23.444Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 53148
   },
   "decopy": {
     "image": "/previews/decopy.webp",
@@ -1727,6 +1746,15 @@
     "width": 960,
     "height": 600,
     "bytes": 18512
+  },
+  "hairline-ui": {
+    "image": "/previews/hairline-ui.webp",
+    "small": "/previews/hairline-ui-sm.webp",
+    "sourceUrl": "https://hairlineui.com/",
+    "capturedAt": "2026-12-07T15:31:23.002Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 59448
   },
   "headlessui": {
     "image": "/previews/headlessui.webp",
@@ -3153,6 +3181,25 @@
     "height": 600,
     "bytes": 40926
   },
+  "plextv-cc": {
+    "image": "/previews/plextv-cc.webp",
+    "small": "/previews/plextv-cc-sm.webp",
+    "sourceUrl": "https://plextv.cc/",
+    "capturedAt": "2026-12-18T05:14:33.240Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 6034
+  },
+  "plextv-site": {
+    "image": "/previews/plextv-site.webp",
+    "small": "/previews/plextv-site-sm.webp",
+    "sourceUrl": "https://plextv.site/",
+    "capturedAt": "2026-12-18T05:14:30.595Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 8236,
+    "fallback": true
+  },
   "pocketbase": {
     "image": "/previews/pocketbase.webp",
     "small": "/previews/pocketbase-sm.webp",
@@ -4160,6 +4207,15 @@
     "height": 600,
     "bytes": 21484
   },
+  "ui-stacks": {
+    "image": "/previews/ui-stacks.webp",
+    "small": "/previews/ui-stacks-sm.webp",
+    "sourceUrl": "https://uistacks.dev/",
+    "capturedAt": "2026-12-07T15:31:24.915Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 32556
+  },
   "ui-the-foundation-for-your-design-system-shadcn-ui": {
     "image": "/previews/ui-the-foundation-for-your-design-system-shadcn-ui.webp",
     "small": "/previews/ui-the-foundation-for-your-design-system-shadcn-ui-sm.webp",
@@ -4168,6 +4224,15 @@
     "width": 960,
     "height": 600,
     "bytes": 34848
+  },
+  "ui8": {
+    "image": "/previews/ui8.webp",
+    "small": "/previews/ui8-sm.webp",
+    "sourceUrl": "https://ui8.net/",
+    "capturedAt": "2026-12-07T15:31:35.429Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 48890
   },
   "uiarc": {
     "image": "/previews/uiarc.webp",

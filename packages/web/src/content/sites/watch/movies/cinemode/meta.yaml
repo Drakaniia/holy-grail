@@ -1,0 +1,71 @@
+slug: cinemode
+name: Cinemode
+description: Watch movies and TV shows online for free in the browser without signing up.
+category: Movies
+parentCategory: watch
+subcategory: movies
+stars: 0
+watchers: 0
+addedDaysAgo: 0
+license: Proprietary
+lastCommit: N/A
+lastRelease: N/A
+version: ''
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+deployment:
+  - Cloud
+website: https://cinemode.fun
+docs: https://cinemode.fun
+sourceCode: ''
+icon: cinemode
+verified: false
+featured: false
+tags:
+  - bookmark
+  - watch
+  - movies
+  - streaming
+atGlance: Free browser-based movie and TV show streaming site.
+fullDescription: >-
+  Cinemode is a web streaming platform for watching movies and TV shows online
+  without registration. Built for instant playback across desktop and mobile browsers.
+coreFeatures:
+  - name: Instant Streaming
+    description: Watch movies and TV shows directly in the browser with no sign-up.
+    icon: sparkles
+  - name: Movies & Series Catalog
+    description: Browse recent releases and popular TV shows in one place.
+    icon: check
+additionalFeatures:
+  - name: Watch Collection
+    description: Grouped under Watch for movie and streaming sources.
+    icon: layers
+  - name: Direct Web Launch
+    description: Opens the streaming site directly from the catalog entry.
+    icon: rocket
+similarTools:
+  - slug: sflix
+    name: SFlix
+    description: Movie watch source bookmark for quick launch.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://sflix.app/home
+  - slug: movies2watch
+    name: Movies2Watch
+    description: Movie watch source bookmark for quick launch.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://movies2watch.watch/home/
+  - slug: nextflicks
+    name: NextFlicks
+    description: Movie watch source bookmark for quick launch.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://nextflicks.link
