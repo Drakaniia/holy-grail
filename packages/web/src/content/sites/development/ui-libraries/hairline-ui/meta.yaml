@@ -1,0 +1,76 @@
+slug: hairline-ui
+name: Hairline UI
+description: "Animated shadcn/ui components, landing page blocks, and complete Next.js templates."
+category: UI Library
+parentCategory: development
+subcategory: ui-libraries
+stars: 0
+watchers: 0
+addedDaysAgo: 0
+license: Proprietary
+lastCommit: N/A
+lastRelease: N/A
+version: ""
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+deployment:
+  - Cloud
+website: https://hairlineui.com
+docs: https://hairlineui.com/ui/installation
+sourceCode: ""
+icon: hairline-ui
+verified: false
+featured: false
+tags:
+  - bookmark
+  - development
+  - ui-libraries
+  - react
+  - nextjs
+  - shadcn
+  - animation
+  - templates
+atGlance: "Free React components and ready-made Next.js landing pages."
+fullDescription: >-
+  Hairline UI offers MIT-licensed React components and selected landing blocks through a public
+  shadcn registry. Complete Next.js templates have live demos and cover SaaS, AI products, and
+  developer tools. Premium blocks and templates are available under a commercial license.
+coreFeatures:
+  - name: Animated Components
+    description: "Add charts, status buttons, text transitions, and AI chat controls."
+    icon: layers
+  - name: Next.js Templates
+    description: "Try complete landing pages at desktop, tablet, and mobile widths."
+    icon: layout
+additionalFeatures:
+  - name: Theme Integration
+    description: "Components read your shadcn theme variables for light and dark modes."
+    icon: palette
+  - name: MCP Server
+    description: "Let a coding agent search the registry, read component props, and install components."
+    icon: check
+similarTools:
+  - slug: efferd
+    name: Efferd
+    description: "shadcn/ui blocks for landing pages, dashboards, and web apps."
+    stars: 139
+    addedDaysAgo: 0
+    verified: true
+    website: https://efferd.com/blocks
+  - slug: uiarc
+    name: Arc UI
+    description: "Animated React components and blocks with shadcn CLI installation."
+    stars: 319
+    addedDaysAgo: 0
+    verified: false
+    website: https://uiarc.dev
+  - slug: ui-layouts
+    name: UI Layouts
+    description: "Copy-paste React components, motion effects, and page blocks."
+    stars: 3633
+    addedDaysAgo: 0
+    verified: false
+    website: https://www.ui-layouts.com

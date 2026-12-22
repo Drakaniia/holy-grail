@@ -1,0 +1,71 @@
+slug: newmovflix
+name: NewMovFlix
+description: Browser-based movie and TV show streaming web app hosted on Vercel.
+category: Movies
+parentCategory: watch
+subcategory: movies
+stars: 0
+watchers: 0
+addedDaysAgo: 0
+license: Proprietary
+lastCommit: N/A
+lastRelease: N/A
+version: ""
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+deployment:
+  - Cloud
+website: https://newmovflix.vercel.app
+docs: https://newmovflix.vercel.app
+sourceCode: ""
+icon: newmovflix
+verified: false
+featured: false
+tags:
+  - bookmark
+  - watch
+  - movies
+  - streaming
+atGlance: Web app for streaming movies and TV shows in the browser.
+fullDescription: >-
+  NewMovFlix is a web-based streaming frontend for watching movies and TV shows
+  online. Designed for fast browser playback without requiring local installation.
+coreFeatures:
+  - name: Browser Playback
+    description: Watch movies and TV shows directly in the browser.
+    icon: sparkles
+  - name: Lightweight Web UI
+    description: Clean frontend interface for searching and playing titles.
+    icon: check
+additionalFeatures:
+  - name: Watch Collection
+    description: Grouped under Watch for movie and streaming sources.
+    icon: layers
+  - name: Direct Web Launch
+    description: Opens the streaming site directly from the catalog entry.
+    icon: rocket
+similarTools:
+  - slug: cinemode
+    name: Cinemode
+    description: Watch movies and TV shows online for free in the browser without signing up.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://cinemode.fun
+  - slug: sflix
+    name: SFlix
+    description: Movie watch source bookmark for quick launch.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://sflix.app/home
+  - slug: nextflicks
+    name: NextFlicks
+    description: Movie watch source bookmark for quick launch.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://nextflicks.link

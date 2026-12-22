@@ -1,0 +1,77 @@
+slug: affectui
+name: affectUI
+description: "Self-contained React components and screens for AI agents, chat, and SaaS products."
+category: UI Library
+parentCategory: development
+subcategory: ui-libraries
+stars: 1200
+watchers: 1
+addedDaysAgo: 0
+license: MIT
+lastCommit: N/A
+lastRelease: N/A
+version: ""
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+deployment:
+  - Cloud
+website: https://www.affectui.com
+docs: https://www.affectui.com/docs/introduction
+sourceCode: https://github.com/flohoeller/affectui
+icon: affectui
+verified: false
+featured: false
+tags:
+  - bookmark
+  - development
+  - ui-libraries
+  - react
+  - shadcn
+  - ai-agents
+  - mcp
+  - animation
+atGlance: "Single-file React UI for tool calls, approvals, and agent activity."
+fullDescription: >-
+  affectUI supplies React components, screens, illustrations, and motion effects for AI
+  products. Each item keeps its styles in a single TSX file and works without Tailwind or an
+  animation library. The public repository contains the MIT-licensed collection, and affectUI
+  Pro offers additional items.
+coreFeatures:
+  - name: Agent Workflow Components
+    description: "Show tool calls, decisions, reasoning, and activity during agent runs."
+    icon: layers
+  - name: Self-Contained Source
+    description: "Bring a single TSX file with its styles into a React project."
+    icon: code
+additionalFeatures:
+  - name: shadcn Registry
+    description: "Install component source with the shadcn CLI."
+    icon: check
+  - name: MCP Server
+    description: "Give coding agents access to search and retrieve components."
+    icon: check
+similarTools:
+  - slug: kobra
+    name: Kobra
+    description: "React components with motion and interface sound."
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://kobra.systems/
+  - slug: uiarc
+    name: Arc UI
+    description: "Animated React components and blocks with shadcn CLI installation."
+    stars: 319
+    addedDaysAgo: 0
+    verified: false
+    website: https://uiarc.dev
+  - slug: boardui
+    name: BoardUI
+    description: "React design system for dashboards and AI chat interfaces."
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://www.boardui.com

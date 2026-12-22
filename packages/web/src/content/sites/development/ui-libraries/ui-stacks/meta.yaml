@@ -1,0 +1,77 @@
+slug: ui-stacks
+name: UI Stacks
+description: "Animated React components, blocks, and templates for AI agents, dashboards, and checkout flows."
+category: UI Library
+parentCategory: development
+subcategory: ui-libraries
+stars: 0
+watchers: 0
+addedDaysAgo: 0
+license: Proprietary
+lastCommit: N/A
+lastRelease: N/A
+version: ""
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+deployment:
+  - Cloud
+website: https://uistacks.dev
+docs: https://uistacks.dev/docs/installation
+sourceCode: ""
+icon: ui-stacks
+verified: false
+featured: false
+tags:
+  - bookmark
+  - development
+  - ui-libraries
+  - react
+  - shadcn
+  - tailwind
+  - motion
+  - ai-agents
+  - dashboards
+atGlance: "React components for agent workflows and the dashboards around them."
+fullDescription: >-
+  UI Stacks provides React and TypeScript components styled with Tailwind CSS and animated with
+  Motion. It covers AI chat and agent activity alongside charts, forms, and commerce. Free
+  components use the MIT license, and Pro adds more components, blocks, and app templates.
+coreFeatures:
+  - name: Agent Interfaces
+    description: "Build approval requests, run timelines, and views for tool activity."
+    icon: layers
+  - name: Dashboard and Commerce UI
+    description: "Assemble charts, forms, data views, and checkout screens."
+    icon: layout
+additionalFeatures:
+  - name: Live Examples
+    description: "Try components in the browser and inspect their props and theme CSS."
+    icon: check
+  - name: Source and Registry
+    description: "Copy component source or add registry items with the shadcn CLI."
+    icon: code
+similarTools:
+  - slug: uiarc
+    name: Arc UI
+    description: "Animated React components and blocks with shadcn CLI installation."
+    stars: 319
+    addedDaysAgo: 0
+    verified: false
+    website: https://uiarc.dev
+  - slug: boardui
+    name: BoardUI
+    description: "React design system for dashboards and AI chat interfaces."
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://www.boardui.com
+  - slug: kobra
+    name: Kobra
+    description: "React components with motion and interface sound."
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://kobra.systems/

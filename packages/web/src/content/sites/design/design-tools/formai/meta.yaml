@@ -1,0 +1,78 @@
+slug: formai
+name: FormAI - Open-Source Local Creative Suite
+description: Free, local-first open-source desktop creative and productivity apps with AI agent integration.
+category: Design Tools
+parentCategory: design
+subcategory: design-tools
+stars: 0
+watchers: 0
+addedDaysAgo: 0
+license: Apache-2.0
+lastCommit: N/A
+lastRelease: N/A
+version: ""
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Desktop
+  - Web
+deployment:
+  - Desktop
+  - Local CLI
+website: https://formai.tools
+docs: https://formai.tools
+sourceCode: https://github.com/nodemode-dev
+icon: formai
+verified: false
+featured: false
+tags:
+  - bookmark
+  - design
+  - design-tools
+  - open-source
+  - local-first
+  - creative-suite
+  - mcp
+atGlance: Local-first open-source alternatives to Adobe, Office, and Notion.
+fullDescription: >-
+  FormAI provides a suite of free, locally run desktop applications built as
+  open-source alternatives to subscription creative and productivity software.
+  Covers image editing, vector illustration, layout, video, audio, and documents,
+  with FormMCP and FormSkills for AI coding agent integration.
+coreFeatures:
+  - name: Local-First Creative Apps
+    description: Desktop apps for image, vector, layout, video, audio, and document workflows.
+    icon: palette
+  - name: No Subscriptions or Accounts
+    description: Runs offline on macOS, Windows, and Linux without forced cloud sync.
+    icon: check
+additionalFeatures:
+  - name: FormPortal Manager
+    description: Central dashboard to install, update, and manage the local app suite.
+    icon: layers
+  - name: AI Agent Integration
+    description: Built-in FormMCP and FormSkills connect tools to AI coding assistants.
+    icon: sparkles
+similarTools:
+  - slug: jitter
+    name: Jitter - Fast and simple motion design tool.
+    description: Jitter - Fast and simple motion design tool. bookmarked for design tools resources.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://jitter.video/
+  - slug: kittl
+    name: Kittl
+    description: Browser-based graphic design and typography platform.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://www.kittl.com/
+  - slug: webflow
+    name: Webflow
+    description: Visual web design and development platform.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://webflow.com/
