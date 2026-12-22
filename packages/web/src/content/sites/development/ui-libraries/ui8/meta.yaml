@@ -1,0 +1,78 @@
+slug: ui8
+name: UI8
+description: "Design marketplace for UI kits, coded and no-code templates, and interface assets."
+category: UI Library
+parentCategory: development
+subcategory: ui-libraries
+stars: 0
+watchers: 0
+addedDaysAgo: 0
+license: Proprietary
+lastCommit: N/A
+lastRelease: N/A
+version: ""
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+  - Figma
+deployment:
+  - Cloud
+website: https://ui8.net
+docs: https://ui8.net/category/ui-kits
+sourceCode: ""
+icon: ui8
+verified: false
+featured: false
+tags:
+  - bookmark
+  - development
+  - ui-libraries
+  - ui-kits
+  - marketplace
+  - templates
+  - figma
+  - design-assets
+atGlance: "Shop for UI kits, templates, icons, and other design assets."
+fullDescription: >-
+  UI8 is a marketplace for downloadable design resources. Browse UI kits and design systems for
+  tools such as Figma, coded and no-code templates, and supporting assets such as mockups,
+  icons, and illustrations. Products are sold individually, and an All Access pass covers
+  eligible assets.
+coreFeatures:
+  - name: UI Kits
+    description: "Browse interface kits and design systems for web and mobile projects."
+    icon: layers
+  - name: Website Templates
+    description: "Find coded and no-code starting points for websites."
+    icon: layout
+additionalFeatures:
+  - name: Design Assets
+    description: "Find mockups, icon sets, illustrations, fonts, and 3D assets."
+    icon: palette
+  - name: All Access Pass
+    description: "Download eligible resources across marketplace categories with one plan."
+    icon: check
+similarTools:
+  - slug: ui-layouts
+    name: UI Layouts
+    description: "Copy-paste React components, motion effects, and page blocks."
+    stars: 3633
+    addedDaysAgo: 0
+    verified: false
+    website: https://www.ui-layouts.com
+  - slug: efferd
+    name: Efferd
+    description: "shadcn/ui blocks for landing pages, dashboards, and web apps."
+    stars: 139
+    addedDaysAgo: 0
+    verified: true
+    website: https://efferd.com/blocks
+  - slug: magicui
+    name: Magic UI
+    description: "Animated React components for landing pages and product interfaces."
+    stars: 21334
+    addedDaysAgo: 0
+    verified: true
+    website: https://magicui.design/

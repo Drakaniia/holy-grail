@@ -1,0 +1,83 @@
+slug: jiggicons
+name: Jiggicons - Animated Vector Icons with Sound
+description: Library of 6,000+ animated vector icons with physics-based spring motion and spatial sound.
+category: Icons/SVG
+parentCategory: design
+subcategory: icons-svg
+stars: 0
+watchers: 0
+addedDaysAgo: 0
+license: Proprietary
+lastCommit: N/A
+lastRelease: N/A
+version: ""
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+  - CLI
+  - Mobile
+deployment:
+  - Cloud
+  - npm
+  - Local CLI
+website: https://jiggicons.com
+docs: https://jiggicons.com
+sourceCode: ""
+icon: jiggicons
+verified: false
+featured: false
+tags:
+  - bookmark
+  - design
+  - icons-svg
+  - icons
+  - svg
+  - animated-icons
+  - motion
+  - mcp
+atGlance: Animated vector icons with spring physics and matched sound effects.
+fullDescription: >-
+  Jiggicons is a library of over 6,000 animated vector icons featuring physics-based
+  spring motion and optional spatial sound effects across Outline, Solid, Duotone,
+  Glass, and Tonal styles. Ships native components for React, Vue, React Native,
+  Flutter, SwiftUI, and Jetpack Compose, plus a CLI and MCP server for coding agents.
+coreFeatures:
+  - name: Spring Motion & Sound
+    description: Physics-based spring animations paired with matched spatial sound effects.
+    icon: sparkles
+  - name: Multi-Style Catalog
+    description: Over 6,000 base icons across Outline, Solid, Duotone, Glass, and Tonal styles.
+    icon: layers
+additionalFeatures:
+  - name: Cross-Framework Support
+    description: Components for React, Vue, React Native, Flutter, SwiftUI, and Jetpack Compose.
+    icon: check
+  - name: CLI & MCP Server
+    description: Search and install animated icons directly from terminal or AI coding agents.
+    icon: rocket
+similarTools:
+  - slug: lucide-animated
+    name: lucide-animated | Free Animated React Icons Library
+    description: lucide-animated | Free Animated React Icons Library bookmarked for icons/svg resources.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://lucide-animated.com/
+  - slug: heroicons
+    name: Heroicons
+    description: Heroicons bookmarked for icons/svg resources.
+    stars: 23538
+    addedDaysAgo: 0
+    verified: true
+    website: https://heroicons.com/solid
+  - slug: thesvg
+    name: theSVG - 5,652+ Free Brand SVG Icons for Developers and Designers
+    description: >-
+      theSVG - 5,652+ Free Brand SVG Icons for Developers and Designers bookmarked for icons/svg
+      resources.
+    stars: 2043
+    addedDaysAgo: 0
+    verified: true
+    website: https://thesvg.org/

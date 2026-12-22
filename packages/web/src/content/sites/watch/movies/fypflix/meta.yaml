@@ -1,0 +1,72 @@
+slug: fypflix
+name: FYPFLIX
+description: Watch movies and TV series online in the browser with instant streaming.
+category: Movies
+parentCategory: watch
+subcategory: movies
+stars: 0
+watchers: 0
+addedDaysAgo: 0
+license: Proprietary
+lastCommit: N/A
+lastRelease: N/A
+version: ""
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+deployment:
+  - Cloud
+website: https://fypflix.com
+docs: https://fypflix.com
+sourceCode: ""
+icon: fypflix
+verified: false
+featured: false
+tags:
+  - bookmark
+  - watch
+  - movies
+  - streaming
+atGlance: Browser-based movie and TV series streaming index.
+fullDescription: >-
+  FYPFLIX is an online streaming index for watching movies and TV series directly in
+  the browser. Aggregates media streams from third-party hosts for quick playback
+  across desktop and mobile devices.
+coreFeatures:
+  - name: Instant Streaming
+    description: Stream movies and TV series directly in the browser.
+    icon: sparkles
+  - name: Movies & Series Catalog
+    description: Browse movies and television series in one unified interface.
+    icon: check
+additionalFeatures:
+  - name: Watch Collection
+    description: Grouped under Watch for movie and streaming sources.
+    icon: layers
+  - name: Direct Web Launch
+    description: Opens the streaming site directly from the catalog entry.
+    icon: rocket
+similarTools:
+  - slug: cinemode
+    name: Cinemode
+    description: Watch movies and TV shows online for free in the browser without signing up.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://cinemode.fun
+  - slug: sflix
+    name: SFlix
+    description: Movie watch source bookmark for quick launch.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://sflix.app/home
+  - slug: movies2watch
+    name: Movies2Watch
+    description: Movie watch source bookmark for quick launch.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://movies2watch.watch/home/

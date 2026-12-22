@@ -218,6 +218,15 @@
     "height": 600,
     "bytes": 64536
   },
+  "animejs": {
+    "image": "/previews/animejs.webp",
+    "small": "/previews/animejs-sm.webp",
+    "sourceUrl": "https://animejs.com/",
+    "capturedAt": "2026-12-22T10:48:55.553Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 11416
+  },
   "animekai": {
     "image": "/previews/animekai.webp",
     "small": "/previews/animekai-sm.webp",
@@ -1475,6 +1484,15 @@
     "height": 600,
     "bytes": 39432
   },
+  "formai": {
+    "image": "/previews/formai.webp",
+    "small": "/previews/formai-sm.webp",
+    "sourceUrl": "https://formai.tools/",
+    "capturedAt": "2026-12-22T10:48:49.214Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 40448
+  },
   "formspree": {
     "image": "/previews/formspree.webp",
     "small": "/previews/formspree-sm.webp",
@@ -1528,6 +1546,16 @@
     "width": 960,
     "height": 600,
     "bytes": 29630
+  },
+  "fypflix": {
+    "image": "/previews/fypflix.webp",
+    "small": "/previews/fypflix-sm.webp",
+    "sourceUrl": "https://fypflix.com/",
+    "capturedAt": "2026-12-22T10:49:08.505Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 8224,
+    "fallback": true
   },
   "gallereee": {
     "image": "/previews/gallereee.webp",
@@ -2044,6 +2072,15 @@
     "width": 960,
     "height": 600,
     "bytes": 12742
+  },
+  "jiggicons": {
+    "image": "/previews/jiggicons.webp",
+    "small": "/previews/jiggicons-sm.webp",
+    "sourceUrl": "https://jiggicons.com/",
+    "capturedAt": "2026-12-22T10:48:48.460Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 27642
   },
   "jitter": {
     "image": "/previews/jitter.webp",
@@ -2808,6 +2845,15 @@
     "height": 600,
     "bytes": 12110,
     "fallback": true
+  },
+  "newmovflix": {
+    "image": "/previews/newmovflix.webp",
+    "small": "/previews/newmovflix-sm.webp",
+    "sourceUrl": "https://newmovflix.vercel.app/",
+    "capturedAt": "2026-12-22T10:49:00.252Z",
+    "width": 960,
+    "height": 600,
+    "bytes": 70952
   },
   "nextflicks": {
     "image": "/previews/nextflicks.webp",

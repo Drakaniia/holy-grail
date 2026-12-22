@@ -1,0 +1,77 @@
+slug: animejs
+name: Anime.js - JavaScript Animation Engine
+description: Fast, lightweight JavaScript animation library for CSS, SVG, DOM, and WebGL.
+category: Design Tools
+parentCategory: design
+subcategory: design-tools
+stars: 0
+watchers: 0
+addedDaysAgo: 0
+license: MIT
+lastCommit: N/A
+lastRelease: N/A
+version: ""
+contributors: 0
+commitsThisYear: 0
+releases: 0
+platforms:
+  - Web
+deployment:
+  - npm
+  - Cloud
+website: https://animejs.com
+docs: https://animejs.com/documentation/
+sourceCode: https://github.com/juliangarnier/anime
+icon: animejs
+verified: false
+featured: false
+tags:
+  - bookmark
+  - design
+  - design-tools
+  - animation
+  - motion
+  - javascript
+  - svg
+atGlance: Fast, versatile JavaScript animation engine for web interfaces.
+fullDescription: >-
+  Anime.js is a lightweight JavaScript animation library with a simple, powerful API
+  for animating CSS properties, SVG attributes, DOM elements, and JavaScript objects.
+  Includes timeline controls, staggering, and scroll-linked motion across HTML, SVG,
+  Canvas, and WebGL.
+coreFeatures:
+  - name: Versatile Animation Targets
+    description: Animate CSS properties, transforms, SVG attributes, DOM, and JS objects.
+    icon: sparkles
+  - name: Timelines & Staggering
+    description: Sequence complex animations and stagger delays across multiple elements.
+    icon: layers
+additionalFeatures:
+  - name: Lightweight Footprint
+    description: Built for high-performance 60fps web animations with minimal overhead.
+    icon: rocket
+  - name: Open Source
+    description: MIT-licensed library installable via npm or CDN.
+    icon: check
+similarTools:
+  - slug: jitter
+    name: Jitter - Fast and simple motion design tool.
+    description: Jitter - Fast and simple motion design tool. bookmarked for design tools resources.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://jitter.video/
+  - slug: lottiefiles
+    name: LottieFiles
+    description: Lightweight, scalable animations for websites and apps.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://lottiefiles.com/
+  - slug: phase
+    name: Phase
+    description: Interactive motion design and animation tool.
+    stars: 0
+    addedDaysAgo: 0
+    verified: false
+    website: https://www.phase.com/
