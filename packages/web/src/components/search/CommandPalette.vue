@@ -214,7 +214,7 @@ function openResult(result: SmartSearchResult | undefined) {
               type="text"
               autocomplete="off"
               spellcheck="false"
-              placeholder="Search sites, skills, collections..."
+              placeholder="Search tools, skills, MCP servers, extensions…"
               class="h-full min-w-0 flex-1 bg-transparent text-[15px] text-white placeholder:text-white/25 focus:outline-none"
               @keydown.down.prevent="selectNextResult"
               @keydown.up.prevent="selectPreviousResult"

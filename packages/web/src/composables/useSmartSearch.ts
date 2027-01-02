@@ -1,5 +1,8 @@
 import { computed, ref, watch, type Ref } from 'vue'
 import { useSitesStore, type Site } from '@/stores/sites'
+import { useExtensionsStore, type Extension } from '@/stores/extensions'
+import { useMcpStore, type McpServer } from '@/stores/mcp'
+import { skillPath } from '@/lib/skillPath'
 import { useSkillsStore } from '@/stores/skills'
 import {
   MAX_RESULTS,
@@ -14,7 +17,7 @@ import {
   type SearchItem,
 } from '@holy-grail/core'
 
-export type SmartSearchKind = 'collection' | 'site' | 'skill'
+export type SmartSearchKind = 'collection' | 'site' | 'skill' | 'mcp' | 'extension'
 
 export interface SmartSearchResult {
   id: string
@@ -80,6 +83,28 @@ function siteToSearchItem(site: Site): Item {
     sourceCode: site.sourceCode,
     popularity: site.stars + site.watchers,
     featured: site.featured,
+  })
+}
+
+function resourceToSearchItem(resource: McpServer | Extension): Item {
+  const kind = 'tools' in resource ? 'mcp' : 'extension'
+  return createEntitySearchItem({
+    id: `${kind}-${resource.slug}`,
+    kind,
+    name: resource.name,
+    description: resource.description,
+    categoryPathLabels: [
+      resource.parentCategory,
+      'subcategory' in resource ? resource.subcategory : null,
+      resource.category,
+    ],
+    category: resource.category,
+    tags: resource.tags ?? [],
+    website: resource.website,
+    docs: resource.docs,
+    sourceCode: resource.sourceCode,
+    popularity: 0,
+    featured: resource.featured,
   })
 }
 
@@ -210,6 +235,10 @@ const scoreCache = createScoreCache()
 // ---- The composable ----
 
 export function useSmartSearch(query: Ref<string>) {
+  const extensions = useExtensionsStore()
+  const mcp = useMcpStore()
+  void extensions.loadExtensions()
+  void mcp.loadServers()
   const sitesStore = useSitesStore()
   const skillsStore = useSkillsStore()
 
@@ -222,7 +251,12 @@ export function useSmartSearch(query: Ref<string>) {
     return [
       ...navigationItems,
       ...sitesStore.allSites.map(siteToSearchItem),
-      ...skillsStore.allSkills.map(skillToSearchItem),
+      ...skillsStore.allSkills.map((skill) => ({
+        ...skillToSearchItem(skill),
+        to: skillPath(skill.slug),
+      })),
+      ...mcp.allServers.map(resourceToSearchItem),
+      ...extensions.allExtensions.map(resourceToSearchItem),
     ]
   })
 

@@ -1,5 +1,5 @@
 {
-  "note": "Pinned search corpus. Top-1 expectations were validated against the live SPA search behavior (useSmartSearch) during implementation on 2026-08-21; rows whose draft expectations differed were adjusted to observed behavior. Extension/MCP rows have no SPA counterpart (the port is the reference). Drift in either direction fails evals/search-corpus.test.ts or tests/mcp-search-mirror.test.ts.",
+  "note": "Pinned search corpus. Top-1 expectations were validated against the live SPA search behavior (useSmartSearch) during implementation on 2026-08-21; rows whose draft expectations differed were adjusted to observed behavior. Drift in either direction fails evals/search-corpus.test.ts or tests/mcp-search-mirror.test.ts.",
   "queries": [
     { "query": "browser automation", "expected_top1": "playwright-mcp", "kind": "mcp" },
     { "query": "postgres database", "expected_top1": "planetscale", "kind": "site" },

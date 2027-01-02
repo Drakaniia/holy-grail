@@ -7,8 +7,6 @@
 // The SPA also searches navigation/collection items and locally-installed
 // skills; the MCP corpus is catalog entities only. `/skills-index.json` is
 // mocked empty (no local installs) so both sides search the same skill set.
-// Extension/MCP rows are covered too, but only on the MCP side plus a
-// "SPA still works" assertion — see the comment in the loop below.
 // Run: bunx vitest run tests/mcp-search-mirror.test.ts
 
 import { readFileSync } from 'node:fs'
@@ -17,6 +15,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ref } from 'vue'
 import { useSmartSearch } from '../src/composables/useSmartSearch'
 import { useSitesStore } from '../src/stores/sites'
+import { useExtensionsStore } from '../src/stores/extensions'
+import { useMcpStore } from '../src/stores/mcp'
 import { useSkillsStore } from '../src/stores/skills'
 import corpus from '../../mcp/evals/search-corpus.json'
 import { searchCatalog } from '../../mcp/src/search'
@@ -28,6 +28,12 @@ const fixtures: Record<string, unknown> = {
   '/content/skills-registry.json': JSON.parse(
     readFileSync(new URL('../public/content/skills-registry.json', import.meta.url), 'utf-8'),
   ),
+  '/content/extensions-index.json': JSON.parse(
+    readFileSync(new URL('../public/content/extensions-index.json', import.meta.url), 'utf-8'),
+  ),
+  '/content/mcp-index.json': JSON.parse(
+    readFileSync(new URL('../public/content/mcp-index.json', import.meta.url), 'utf-8'),
+  ),
   '/skills-index.json': [],
 }
 
@@ -38,9 +44,9 @@ async function runSpaSearch(query: string): Promise<{ slug: string; kind: string
   await vi.advanceTimersByTimeAsync(80)
   // Navigation/collection items are SPA-only (the MCP corpus searches catalog
   // entities); compare against the SPA's top-ranked entity result.
-  const top = results.value.find((r) => r.kind === 'site' || r.kind === 'skill')
+  const top = results.value.find((r) => r.kind !== 'collection')
   if (!top) return null
-  return { slug: top.id.replace(/^(site|skill)-/, ''), kind: top.kind }
+  return { slug: top.id.replace(/^(site|skill|mcp|extension)-/, ''), kind: top.kind }
 }
 
 describe('SPA search parity (useSmartSearch vs ported scorer)', () => {
@@ -61,7 +67,12 @@ describe('SPA search parity (useSmartSearch vs ported scorer)', () => {
     )
     const sites = useSitesStore()
     const skills = useSkillsStore()
-    return Promise.all([sites.loadSites(), skills.loadSkills()])
+    return Promise.all([
+      sites.loadSites(),
+      skills.loadSkills(),
+      useExtensionsStore().loadExtensions(),
+      useMcpStore().loadServers(),
+    ])
   })
 
   for (const row of corpus.queries) {
@@ -72,25 +83,7 @@ describe('SPA search parity (useSmartSearch vs ported scorer)', () => {
 
       const spa = await runSpaSearch(row.query)
 
-      if (row.kind === 'site' || row.kind === 'skill') {
-        // The SPA corpus (navigation collections + sitesStore + skillsStore)
-        // contains the same entities the MCP corpus builds, so top-1 must match.
-        expect(spa).not.toBeNull()
-        expect(spa!.slug).toBe(port.results[0]?.slug)
-        expect(spa!.kind).toBe(row.kind)
-      } else {
-        // Extension/MCP rows have NO SPA counterpart: the SPA search corpus is
-        // navigation collections + sites + skills only (see the note in
-        // ../../mcp/evals/search-corpus.json), so the SPA can never surface a
-        // result of these kinds and a top-1 comparison is structurally
-        // impossible rather than merely untested. What is still asserted here
-        // is that driving the real composable with the same query keeps working
-        // through the shared core — a crash, an empty result set, or the
-        // `site|skill` filter finding nothing would all fail here. The MCP
-        // side's ranking of these rows is pinned by ../../mcp/evals/search-corpus.test.ts.
-        expect(spa).not.toBeNull()
-        expect(spa!.kind === 'site' || spa!.kind === 'skill').toBe(true)
-      }
+      expect(spa).toEqual({ slug: row.expected_top1, kind: row.kind })
       // Each case re-scores the whole catalog on both engines, which takes
       // 2-5s — well past vitest's 5s default once all 12 rows run.
     }, 60_000)
