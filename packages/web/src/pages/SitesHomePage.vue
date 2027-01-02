@@ -1,34 +1,30 @@
 <script setup lang="ts">
 import { computed, onMounted, shallowRef } from 'vue'
+import AgentResources from '@/components/sites/home/AgentResources.vue'
 import SitesHomeDiscovery from '@/components/sites/home/SitesHomeDiscovery.vue'
 import SitesHomeFeaturedTools from '@/components/sites/home/SitesHomeFeaturedTools.vue'
-import SitesHomeHeroCarousel from '@/components/sites/home/SitesHomeHeroCarousel.vue'
+import SitesHomeHero from '@/components/sites/home/SitesHomeHero.vue'
 import SitesHomeTrendingTools from '@/components/sites/home/SitesHomeTrendingTools.vue'
 import SitesHomeTrendingUiLibraries from '@/components/sites/home/SitesHomeTrendingUiLibraries.vue'
 import { useSitesHomeCatalog } from '@/composables/useSitesHomeCatalog'
 import { useSitesStore } from '@/stores/sites'
 
-interface SitePreviewEntry {
-  image: string
-  small: string
-}
+import type { SitePreviewEntry } from '@/types/sitesHome'
 
 const store = useSitesStore()
 const previews = shallowRef<Record<string, SitePreviewEntry>>({})
 const previewsLoaded = shallowRef(false)
 
 const sites = computed(() => store.allSites)
-const loaded = computed(() => store.loaded)
 
-const { heroTools, featuredTools, trendingTools, trendingUiLibraries, categories, libraries } =
+const { featuredTools, trendingTools, trendingUiLibraries, categories, libraries } =
   useSitesHomeCatalog({
     sites,
     previews,
-    loaded,
   })
 
 const isLoading = computed(
-  () => (store.loading || !previewsLoaded.value) && heroTools.value.length === 0,
+  () => (store.loading || !previewsLoaded.value) && featuredTools.value.length === 0,
 )
 
 const catalogError = computed(() => store.loadError)
@@ -44,15 +40,16 @@ onMounted(() => {
 
 <template>
   <div class="sites-home">
+    <SitesHomeHero />
     <div class="sites-home__frame">
       <div v-if="catalogError" class="sites-home__error" role="alert">
         {{ catalogError }}
       </div>
 
-      <SitesHomeHeroCarousel :tools="heroTools" :is-loading="isLoading" />
-
       <div class="sites-home__stack">
         <SitesHomeFeaturedTools :tools="featuredTools" :is-loading="isLoading" />
+
+        <AgentResources />
 
         <SitesHomeTrendingTools :tools="trendingTools" :is-loading="isLoading" />
 
@@ -74,7 +71,7 @@ onMounted(() => {
   Dark defaults; light values apply when html.light is toggled.
 */
 .sites-home {
-  --sh-bg: #1a1a1a;
+  --sh-bg: var(--canvas);
   --sh-surface-deep: #181818;
   --sh-border: rgba(255, 255, 255, 0.08);
   --sh-border-strong: rgba(255, 255, 255, 0.14);
@@ -83,20 +80,12 @@ onMounted(() => {
   --sh-text-soft: rgba(255, 255, 255, 0.7);
   --sh-text-muted: rgba(255, 255, 255, 0.5);
   --sh-accent: #ff8c1a;
-  --sh-verified: #4ade80;
-  --sh-cta-bg: #e8e8e8;
-  --sh-cta-fg: #141414;
-  --sh-cta-bg-hover: #f0f0f0;
-  --sh-indicator: rgba(255, 255, 255, 0.25);
-  --sh-indicator-track: rgba(255, 255, 255, 0.16);
-  --sh-indicator-fill: #e8e8e8;
-  --sh-meta-scrim: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.85) 62%);
+  --sh-verified: var(--highlight);
   --sh-item-hover: #2a2a2a;
   --sh-error-border: rgba(248, 113, 113, 0.35);
   --sh-error-bg: rgba(248, 113, 113, 0.1);
   --sh-error-text: #fecaca;
   --sh-chip-mix-base: #e8e8e8;
-  --sh-backdrop-opacity: 0.9;
 
   min-height: 100%;
   background: var(--sh-bg);
@@ -117,19 +106,11 @@ onMounted(() => {
   --sh-text-muted: var(--mocha-muted);
   --sh-accent: #ff7a00;
   --sh-verified: #16a34a;
-  --sh-cta-bg: var(--mocha-text);
-  --sh-cta-fg: #fffaf3;
-  --sh-cta-bg-hover: #3d2d22;
-  --sh-indicator: rgba(45, 33, 25, 0.18);
-  --sh-indicator-track: rgba(45, 33, 25, 0.1);
-  --sh-indicator-fill: var(--mocha-text);
-  --sh-meta-scrim: linear-gradient(180deg, transparent, rgba(45, 33, 25, 0.86) 62%);
   --sh-item-hover: rgba(255, 140, 26, 0.1);
   --sh-error-border: rgba(197, 0, 0, 0.2);
   --sh-error-bg: rgba(247, 212, 214, 0.55);
   --sh-error-text: #c50000;
   --sh-chip-mix-base: var(--mocha-text);
-  --sh-backdrop-opacity: 0.82;
 
   background: var(--mocha-bg);
   color: var(--mocha-text);
@@ -138,13 +119,13 @@ onMounted(() => {
 .sites-home__frame {
   width: min(100%, 1600px);
   margin-inline: auto;
-  padding: 1.5rem 32px 3.5rem;
+  padding: 1.8rem clamp(16px, 1.7vw, 32px) 3.5rem;
 }
 
 .sites-home__stack {
   display: grid;
-  gap: 3rem;
-  margin-top: 3rem;
+  gap: 2.6rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .sites-home__error {
@@ -164,7 +145,6 @@ onMounted(() => {
 
   .sites-home__stack {
     gap: 2.25rem;
-    margin-top: 2.25rem;
   }
 }
 </style>

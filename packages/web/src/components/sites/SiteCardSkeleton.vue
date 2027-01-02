@@ -14,7 +14,8 @@
       <div class="hg-skeleton h-full w-full rounded-sm"></div>
     </div>
 
-    <div class="block p-5 pr-16">
+    <div class="aspect-[16/10] hg-skeleton"></div>
+    <div class="block p-4">
       <div class="mb-3 flex min-w-0 items-start gap-4">
         <div class="hg-skeleton h-11 w-11 flex-shrink-0 rounded-lg"></div>
 

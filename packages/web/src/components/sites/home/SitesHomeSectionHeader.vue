@@ -27,15 +27,11 @@ defineProps<{
 </template>
 
 <style scoped>
-/*
-  Section titles sit on a ledger rule instead of a boxed card header: the hairline
-  carries the section break, so the page needs no alternating fills to read as sections.
-*/
 .sites-section-header {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .sites-section-header__title-row {
@@ -52,22 +48,21 @@ defineProps<{
   gap: 0.45rem;
   margin: 0;
   color: var(--sh-text-strong, #f5f5f5);
-  font-size: 1rem;
+  font-size: 1.13rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.035em;
   line-height: 1.3;
 }
 
 .sites-section-header__title :deep(svg) {
   width: 1rem;
   height: 1rem;
-  color: var(--sh-text-muted, rgba(255, 255, 255, 0.5));
+  color: var(--highlight);
 }
 
 .sites-section-header__rule {
   height: 1px;
   flex: 1;
-  background: var(--sh-border, rgba(255, 255, 255, 0.08));
 }
 
 .sites-section-header__hint {
@@ -95,7 +90,16 @@ defineProps<{
 
 @media (max-width: 640px) {
   .sites-section-header {
-    gap: 0.6rem;
+    gap: 0.3rem;
+  }
+  .sites-section-header__title {
+    font-size: 1rem;
+  }
+  .sites-section-header__hint {
+    display: none;
+  }
+  .sites-section-header__title-row {
+    flex-shrink: 1;
   }
 }
 </style>

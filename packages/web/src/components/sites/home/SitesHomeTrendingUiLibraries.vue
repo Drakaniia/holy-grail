@@ -92,7 +92,7 @@ defineProps<{
   font-size: 0.9rem;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 980px) {
   .trending-ui-libraries__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

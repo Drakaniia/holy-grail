@@ -11,12 +11,7 @@ const imageFailed = shallowRef(false)
 </script>
 
 <template>
-  <RouterLink
-    :to="tool.to"
-    class="featured-card"
-    :style="{ '--accent': tool.accentColor }"
-    :aria-label="`Open ${tool.name}`"
-  >
+  <RouterLink :to="tool.to" class="featured-card" :aria-label="`Open ${tool.name}`">
     <span class="featured-card__media">
       <img
         v-if="!imageFailed"
@@ -46,96 +41,76 @@ const imageFailed = shallowRef(false)
 
 <style scoped>
 .featured-card {
-  --accent: var(--sh-accent, #ff8c1a);
-  position: relative;
   display: block;
-  overflow: hidden;
-  border: 1px solid var(--sh-border, rgba(255, 255, 255, 0.08));
-  border-radius: 10px;
-  background: transparent;
+  min-width: 0;
   color: inherit;
-  aspect-ratio: 16 / 10;
-  text-decoration: none;
-  transition: border-color 180ms ease;
 }
-
-.featured-card:hover {
-  border-color: var(--sh-border-strong, rgba(255, 255, 255, 0.2));
-}
-
-.featured-card:focus-visible {
-  border-color: var(--sh-border-strong, rgba(255, 255, 255, 0.2));
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 .featured-card__media {
-  position: absolute;
-  inset: 0;
+  display: grid;
   overflow: hidden;
-  background: var(--sh-surface-deep, #0d0d0d);
+  aspect-ratio: 16/10;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
 }
-
 .featured-card__image {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top center;
+  transition: transform 0.3s ease;
 }
-
 .featured-card__fallback {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  color: var(--sh-text-muted, rgba(255, 255, 255, 0.45));
-  font-size: 2.5rem;
-  font-weight: 700;
+  place-self: center;
+  font-size: 2rem;
 }
-
-.featured-card__meta {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  display: grid;
-  gap: 0.2rem;
-  padding: 2.4rem 1rem 0.95rem;
-  background: var(--sh-meta-scrim, linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.88) 62%));
-}
-
+.featured-card__meta,
 .featured-card__name-row {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 5px;
   min-width: 0;
 }
-
-.featured-card__name {
-  min-width: 0;
-  overflow: hidden;
-  color: #fff;
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.featured-card__meta {
+  margin-top: 9px;
+  font-size: 13px;
+  letter-spacing: -0.015em;
 }
-
-.featured-card__badge {
-  width: 1rem;
-  height: 1rem;
+.featured-card__name-row {
   flex-shrink: 0;
-  color: var(--sh-verified, #4ade80);
+  max-width: 70%;
 }
-
+.featured-card__name,
 .featured-card__category {
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.82rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .featured-card {
-    transition: none;
+.featured-card__name {
+  font-weight: 600;
+  color: var(--ink);
+}
+.featured-card__category {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.featured-card__category::before {
+  content: '·';
+  margin-right: 6px;
+}
+.featured-card__badge {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--canvas);
+  fill: var(--highlight);
+}
+.featured-card:hover .featured-card__name {
+  color: var(--highlight);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .featured-card:hover .featured-card__image {
+    transform: scale(1.035);
   }
 }
 </style>

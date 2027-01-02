@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, shallowRef, watch } from 'vue'
 import { Star, Eye, CheckCircle2, RefreshCw } from 'lucide-vue-next'
+import previewsIndex from '@/content/site-previews.json'
 import SiteFavicon from './SiteFavicon.vue'
 import BookmarkButton from '@/components/bookmarks/BookmarkButton.vue'
 import type { Site } from '@/stores/sites'
@@ -9,6 +10,13 @@ import { formatNumber } from '@/lib/format'
 const props = defineProps<{
   site: Site
 }>()
+
+const previews: Record<string, { small: string; image: string; fallback?: boolean }> = previewsIndex
+const preview = computed(() => previews[props.site.slug])
+const failed = shallowRef(false)
+watch(preview, () => {
+  failed.value = false
+})
 
 const hasRepoStats = computed(() => Boolean(props.site.sourceCode))
 const bookmarkResource = computed(() => ({
@@ -29,68 +37,90 @@ function formatAddedAge(days: number): string {
 </script>
 
 <template>
-  <article class="site-card group relative overflow-hidden rounded-xl border">
-    <div class="absolute right-4 top-4 z-10">
+  <article class="site-card group relative overflow-hidden rounded-md border">
+    <div class="absolute right-3 top-3 z-10 rounded-lg bg-[var(--surface)]">
       <BookmarkButton :resource="bookmarkResource" />
     </div>
 
-    <RouterLink :to="`/sites/${site.slug}`" class="block p-5 pr-16">
-      <div class="flex min-w-0 items-start gap-4 mb-3">
-        <!-- Icon -->
-        <SiteFavicon :website="site.website" :name="site.name" size="md" />
+    <RouterLink :to="`/sites/${site.slug}`" class="block">
+      <img
+        v-if="preview && !preview.fallback && !failed"
+        class="aspect-[16/10] w-full object-cover object-top"
+        :src="preview.small || preview.image"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        @error="failed = true"
+      />
+      <div v-else class="preview-fallback" aria-hidden="true">
+        <SiteFavicon :website="site.website" :name="site.name" size="lg" />
+      </div>
+      <div class="p-4">
+        <div class="flex min-w-0 items-start gap-4 mb-3">
+          <!-- Icon -->
+          <SiteFavicon :website="site.website" :name="site.name" size="md" />
 
-        <!-- Name and Category -->
-        <div class="flex-1 min-w-0">
-          <div class="flex min-w-0 items-center gap-2 mb-1">
-            <h3 class="site-card__title text-sm font-semibold transition-colors truncate">
-              {{ site.name }}
-            </h3>
-            <CheckCircle2 v-if="site.verified" class="w-4 h-4 text-green-500 flex-shrink-0" />
-            <RefreshCw v-else class="w-3.5 h-3.5 text-gray-600 flex-shrink-0" />
+          <!-- Name and Category -->
+          <div class="flex-1 min-w-0">
+            <div class="flex min-w-0 items-center gap-2 mb-1">
+              <h3 class="site-card__title text-sm font-semibold transition-colors truncate">
+                {{ site.name }}
+              </h3>
+              <CheckCircle2 v-if="site.verified" class="w-4 h-4 text-green-500 flex-shrink-0" />
+              <RefreshCw v-else class="w-3.5 h-3.5 text-gray-600 flex-shrink-0" />
+            </div>
+            <span class="site-card__category inline-block px-2 py-0.5 rounded-full text-[10px]">
+              {{ site.category }}
+            </span>
           </div>
-          <span class="site-card__category inline-block px-2 py-0.5 rounded-full text-[10px]">
-            {{ site.category }}
+        </div>
+
+        <!-- Description -->
+        <p class="site-card__description text-xs leading-relaxed mb-4 line-clamp-2">
+          {{ site.description }}
+        </p>
+
+        <!-- Stats -->
+        <div class="site-card__stats flex flex-wrap items-center gap-x-4 gap-y-1 text-xs mb-3">
+          <div v-if="hasRepoStats && site.stars > 0" class="flex items-center gap-1">
+            <Star class="w-3.5 h-3.5" />
+            <span>{{ formatNumber(site.stars) }}</span>
+          </div>
+          <div v-if="hasRepoStats && site.watchers > 0" class="flex items-center gap-1">
+            <Eye class="w-3.5 h-3.5" />
+            <span>{{ formatNumber(site.watchers) }}</span>
+          </div>
+          <span class="site-card__added">{{ formatAddedAge(site.addedDaysAgo) }}</span>
+        </div>
+
+        <!-- Tags -->
+        <div v-if="site.tags && site.tags.length" class="flex flex-wrap gap-1.5">
+          <span
+            v-for="tag in site.tags"
+            :key="tag"
+            class="site-card__tag px-2 py-0.5 rounded text-[10px]"
+          >
+            {{ tag }}
           </span>
         </div>
-      </div>
-
-      <!-- Description -->
-      <p class="site-card__description text-xs leading-relaxed mb-4 line-clamp-2">
-        {{ site.description }}
-      </p>
-
-      <!-- Stats -->
-      <div class="site-card__stats flex flex-wrap items-center gap-x-4 gap-y-1 text-xs mb-3">
-        <div v-if="hasRepoStats && site.stars > 0" class="flex items-center gap-1">
-          <Star class="w-3.5 h-3.5" />
-          <span>{{ formatNumber(site.stars) }}</span>
-        </div>
-        <div v-if="hasRepoStats && site.watchers > 0" class="flex items-center gap-1">
-          <Eye class="w-3.5 h-3.5" />
-          <span>{{ formatNumber(site.watchers) }}</span>
-        </div>
-        <span class="site-card__added">{{ formatAddedAge(site.addedDaysAgo) }}</span>
-      </div>
-
-      <!-- Tags -->
-      <div v-if="site.tags && site.tags.length" class="flex flex-wrap gap-1.5">
-        <span
-          v-for="tag in site.tags"
-          :key="tag"
-          class="site-card__tag px-2 py-0.5 rounded text-[10px]"
-        >
-          {{ tag }}
-        </span>
       </div>
     </RouterLink>
   </article>
 </template>
 
 <style scoped>
-.site-card {
-  border-color: #1f2937;
+.preview-fallback {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/10;
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.025) 100%), #1f1f1f;
+    radial-gradient(color-mix(in srgb, var(--highlight) 30%, transparent) 1px, transparent 1px)
+      center/8px 8px,
+    var(--canvas);
+}
+.site-card {
+  border-color: var(--line);
+  background: var(--surface);
   transition:
     border-color 160ms var(--ease-out-quint),
     transform 160ms var(--ease-out-quint);
@@ -128,7 +158,7 @@ function formatAddedAge(days: number): string {
 }
 
 .site-card__added {
-  color: #4b5563;
+  color: var(--secondary);
 }
 
 :global(html.light .site-card) {

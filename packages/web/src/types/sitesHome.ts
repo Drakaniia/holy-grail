@@ -1,3 +1,9 @@
+export interface SitePreviewEntry {
+  image: string
+  small: string
+  fallback?: boolean
+}
+
 export type SitesHomeGroupKey = 'ai' | 'design' | 'development' | 'watch' | 'downloads'
 
 /** Homepage tool card model derived from catalog Site entries. */
@@ -8,20 +14,9 @@ export interface SitesHomeTool {
   logo: string
   coverImage: string
   coverImageSmall: string
-  description: string
   category: string
-  categoryKey: string
   verified: boolean
-  featured: boolean
-  trending: boolean
-  library?: string
-  website: string
-  screenshots: string[]
-  features: string[]
-  accentColor: string
   to: string
-  parentCategory: SitesHomeGroupKey | string
-  stars: number
 }
 
 export interface SitesHomeCategoryItem {

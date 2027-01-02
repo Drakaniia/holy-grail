@@ -3,16 +3,12 @@ import { sortSitesForTab, type Site } from '@/stores/sites'
 import { SEGMENT_LABELS, titleCase } from '@/components/sidebar/sidebarNav'
 import { faviconUrl, formatNumber } from '@/lib/format'
 import type {
+  SitePreviewEntry,
   SitesHomeCategoryItem,
   SitesHomeGroupKey,
   SitesHomeLibraryItem,
   SitesHomeTool,
 } from '@/types/sitesHome'
-
-interface SitePreviewEntry {
-  image: string
-  small: string
-}
 
 export const SITE_GROUP_META: Record<
   SitesHomeGroupKey,
@@ -111,17 +107,6 @@ const LIBRARY_DEFINITIONS: {
   },
 ]
 
-const GENERIC_FEATURE_TAGS = new Set([
-  'bookmark',
-  'ai',
-  'design',
-  'development',
-  'tools',
-  'downloads',
-  'download',
-  'watch',
-])
-
 function formatCountLabel(value: number, noun: string) {
   const suffix = value === 1 ? noun : `${noun}s`
   return `${formatNumber(value)} ${suffix}`
@@ -135,27 +120,6 @@ function getRouteLabel(slug: string | null) {
   if (!slug) return 'Sites'
 
   return SEGMENT_LABELS[slug] ?? titleCase(slug)
-}
-
-function getAccentColor(parentCategory: string) {
-  return SITE_GROUP_META[parentCategory as SitesHomeGroupKey]?.accent ?? '#ff8c1a'
-}
-
-function buildFeatures(site: Site): string[] {
-  const fromCore = (site.coreFeatures ?? []).map((feature) => feature.name).filter(Boolean)
-  if (fromCore.length > 0) return fromCore.slice(0, 4)
-
-  const fromTags = (site.tags ?? [])
-    .filter((tag) => !GENERIC_FEATURE_TAGS.has(tag.toLowerCase()))
-    .map((tag) => titleCase(tag))
-
-  if (fromTags.length > 0) return fromTags.slice(0, 4)
-
-  const fromPlatforms = site.platforms.filter(Boolean)
-  if (fromPlatforms.length > 0) return fromPlatforms.slice(0, 4)
-
-  const category = getRouteLabel(site.subcategory || site.parentCategory)
-  return [category, site.verified ? 'Verified' : 'Catalog', 'Web'].slice(0, 4)
 }
 
 function siteHaystack(site: Site) {
@@ -180,117 +144,53 @@ function isUiLibrary(site: Site) {
 export function useSitesHomeCatalog(options: {
   sites: Ref<Site[]>
   previews: Ref<Record<string, SitePreviewEntry>>
-  loaded: Ref<boolean>
 }) {
-  function hasPreview(site: Site) {
-    return Boolean(options.previews.value[site.slug]?.image)
-  }
-
-  function toTool(site: Site, trendingSlugs: Set<string>): SitesHomeTool | null {
-    const preview = options.previews.value[site.slug]
-    if (!preview?.image) return null
-
-    const coverImage = preview.image
-    const coverImageSmall = preview.small || preview.image
-
-    return {
-      id: site.slug,
-      name: getPreviewName(site),
-      slug: site.slug,
-      logo: faviconUrl(site.website, 128),
-      coverImage,
-      coverImageSmall,
-      description: site.description,
-      category: getRouteLabel(site.subcategory || site.parentCategory),
-      categoryKey: site.subcategory || site.parentCategory,
-      verified: site.verified,
-      featured: site.featured,
-      trending: trendingSlugs.has(site.slug),
-      website: site.website,
-      screenshots: [coverImage],
-      features: buildFeatures(site),
-      accentColor: getAccentColor(site.parentCategory),
-      to: `/sites/${site.slug}`,
-      parentCategory: site.parentCategory,
-      stars: site.stars,
-    }
-  }
-
   const tools = computed(() => {
-    const trending = new Set(
-      sortSitesForTab(options.sites.value, 'trending')
-        .slice(0, 24)
-        .map((site) => site.slug),
-    )
-
-    return options.sites.value
-      .map((site) => toTool(site, trending))
-      .filter((tool): tool is SitesHomeTool => Boolean(tool))
-  })
-
-  const heroTools = computed(() => {
-    const pool = tools.value
-    if (pool.length === 0) return []
-
-    const featured = pool.filter((tool) => tool.featured)
-    const verifiedPopular = sortSitesForTab(
-      options.sites.value.filter((site) => hasPreview(site) && site.verified),
-      'popular',
-    )
-      .map((site) => pool.find((tool) => tool.slug === site.slug))
-      .filter((tool): tool is SitesHomeTool => Boolean(tool))
-
-    const selected: SitesHomeTool[] = []
-    const seen = new Set<string>()
-
-    for (const tool of [...featured, ...verifiedPopular]) {
-      if (selected.length >= 6) break
-      if (seen.has(tool.slug)) continue
-      selected.push(tool)
-      seen.add(tool.slug)
+    const bySlug = new Map<string, SitesHomeTool>()
+    for (const site of options.sites.value) {
+      const preview = options.previews.value[site.slug]
+      if (!preview?.image || preview.fallback) continue
+      bySlug.set(site.slug, {
+        id: site.slug,
+        slug: site.slug,
+        name: getPreviewName(site),
+        logo: faviconUrl(site.website, 128),
+        coverImage: preview.image,
+        coverImageSmall: preview.small || preview.image,
+        category: getRouteLabel(site.subcategory || site.parentCategory),
+        verified: site.verified,
+        to: `/sites/${site.slug}`,
+      })
     }
-
-    return selected.length > 0 ? selected : pool.slice(0, Math.min(6, pool.length))
+    return bySlug
   })
+
+  function withPreviews(sites: Site[], limit: number) {
+    const selected: SitesHomeTool[] = []
+    for (const site of sites) {
+      const tool = tools.value.get(site.slug)
+      if (tool) selected.push(tool)
+      if (selected.length === limit) break
+    }
+    return selected
+  }
 
   const featuredTools = computed(() => {
-    const pool = tools.value
-    if (pool.length === 0) return []
-
-    const featured = pool.filter((tool) => tool.featured)
-    const popular = sortSitesForTab(options.sites.value.filter(hasPreview), 'popular')
-      .map((site) => pool.find((tool) => tool.slug === site.slug))
-      .filter((tool): tool is SitesHomeTool => Boolean(tool))
-
-    const selected: SitesHomeTool[] = []
-    const seen = new Set<string>()
-
-    for (const tool of [...featured, ...popular]) {
-      if (selected.length >= 16) break
-      if (seen.has(tool.slug)) continue
-      selected.push(tool)
-      seen.add(tool.slug)
-    }
-
-    return selected
-  })
-
-  const trendingTools = computed(() => {
-    return sortSitesForTab(options.sites.value.filter(hasPreview), 'trending')
-      .map((site) => tools.value.find((tool) => tool.slug === site.slug))
-      .filter((tool): tool is SitesHomeTool => Boolean(tool))
-      .slice(0, 8)
-  })
-
-  const trendingUiLibraries = computed(() => {
-    return sortSitesForTab(
-      options.sites.value.filter((site) => isUiLibrary(site) && hasPreview(site)),
-      'trending',
+    const sites = options.sites.value
+    return withPreviews(
+      [
+        ...sites.filter((site) => site.featured),
+        ...sortSitesForTab(
+          sites.filter((site) => !site.featured),
+          'popular',
+        ),
+      ],
+      16,
     )
-      .map((site) => tools.value.find((tool) => tool.slug === site.slug))
-      .filter((tool): tool is SitesHomeTool => Boolean(tool))
-      .slice(0, 8)
   })
+  const trending = computed(() => sortSitesForTab(options.sites.value, 'trending'))
+  const trendingTools = computed(() => withPreviews(trending.value, 8))
+  const trendingUiLibraries = computed(() => withPreviews(trending.value.filter(isUiLibrary), 8))
 
   const categories = computed<SitesHomeCategoryItem[]>(() => {
     return (Object.keys(SITE_GROUP_META) as SitesHomeGroupKey[]).map((key) => {
@@ -330,8 +230,6 @@ export function useSitesHomeCatalog(options: {
   })
 
   return {
-    tools,
-    heroTools,
     featuredTools,
     trendingTools,
     trendingUiLibraries,

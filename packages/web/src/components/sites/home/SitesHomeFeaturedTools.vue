@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, shallowRef, watch } from 'vue'
-import { ChevronLeft, ChevronRight, Plus, Zap } from 'lucide-vue-next'
+import { ChevronLeft, ChevronRight, ArrowRight, Zap } from 'lucide-vue-next'
 import SitesHomeFeaturedCard from '@/components/sites/home/SitesHomeFeaturedCard.vue'
 import SitesHomeSectionHeader from '@/components/sites/home/SitesHomeSectionHeader.vue'
 import type { SitesHomeTool } from '@/types/sitesHome'
@@ -13,10 +13,12 @@ const props = defineProps<{
 
 const pageSize = computed(() => props.pageSize ?? 4)
 const page = shallowRef(0)
+const expanded = shallowRef(false)
 
 const totalPages = computed(() => Math.max(1, Math.ceil(props.tools.length / pageSize.value)))
 
 const visibleTools = computed(() => {
+  if (expanded.value) return props.tools
   const start = page.value * pageSize.value
   return props.tools.slice(start, start + pageSize.value)
 })
@@ -41,40 +43,40 @@ function nextPage() {
 
 <template>
   <section class="featured-tools" aria-labelledby="featured-tools-title">
-    <SitesHomeSectionHeader
-      title="Featured Tools"
-      title-id="featured-tools-title"
-      hint="Curated picks with live previews from the catalog"
-    >
+    <SitesHomeSectionHeader title="Featured Tools" title-id="featured-tools-title">
       <template #icon>
         <Zap aria-hidden="true" />
       </template>
       <template #actions>
+        <template v-if="!expanded">
+          <button
+            type="button"
+            class="featured-tools__control"
+            aria-label="Previous featured tools"
+            :disabled="tools.length <= pageSize"
+            @click="prevPage"
+          >
+            <ChevronLeft class="h-4 w-4" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            class="featured-tools__control"
+            aria-label="Next featured tools"
+            :disabled="tools.length <= pageSize"
+            @click="nextPage"
+          >
+            <ChevronRight class="h-4 w-4" aria-hidden="true" />
+          </button>
+        </template>
         <button
+          v-if="tools.length > pageSize"
           type="button"
-          class="featured-tools__control"
-          aria-label="Previous featured tools"
-          :disabled="tools.length <= pageSize"
-          @click="prevPage"
+          class="more"
+          :aria-expanded="expanded"
+          @click="expanded = !expanded"
         >
-          <ChevronLeft class="h-4 w-4" aria-hidden="true" />
-        </button>
-        <RouterLink
-          to="/sites/ai"
-          class="featured-tools__control"
-          aria-label="Browse all tools"
-          title="Browse all"
-        >
-          <Plus class="h-4 w-4" aria-hidden="true" />
-        </RouterLink>
-        <button
-          type="button"
-          class="featured-tools__control"
-          aria-label="Next featured tools"
-          :disabled="tools.length <= pageSize"
-          @click="nextPage"
-        >
-          <ChevronRight class="h-4 w-4" aria-hidden="true" />
+          {{ expanded ? 'Show less' : 'View all' }} <ArrowRight :size="14" />
         </button>
       </template>
     </SitesHomeSectionHeader>
@@ -83,7 +85,13 @@ function nextPage() {
       <div v-for="n in 4" :key="n" class="featured-tools__skeleton hg-skeleton"></div>
     </div>
 
-    <div v-else-if="visibleTools.length > 0" class="featured-tools__grid">
+    <div
+      v-else-if="visibleTools.length > 0"
+      :key="page"
+      class="featured-tools__grid"
+      :class="{ expanded }"
+      aria-live="polite"
+    >
       <SitesHomeFeaturedCard
         v-for="tool in visibleTools"
         :key="`${tool.id}-${page}`"
@@ -100,41 +108,30 @@ function nextPage() {
   width: 100%;
 }
 
-.featured-tools__control {
+.featured-tools__control,
+.more {
   display: inline-flex;
-  width: 2.25rem;
-  height: 2.25rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--sh-border, rgba(255, 255, 255, 0.08));
-  border-radius: 6px;
-  background: transparent;
-  color: var(--sh-text-soft, rgba(255, 255, 255, 0.7));
-  cursor: pointer;
-  text-decoration: none;
-  transition:
-    background-color 140ms ease,
-    border-color 140ms ease,
-    opacity 140ms ease,
-    color 140ms ease;
+  gap: 5px;
+  height: 28px;
+  color: var(--secondary);
+  font-size: 13px;
 }
-
-.featured-tools__control:hover:not(:disabled) {
-  border-color: var(--sh-border-strong, rgba(255, 255, 255, 0.18));
-  background: var(--sh-item-hover, #2a2a2a);
-  color: var(--sh-text-strong, #f5f5f5);
+.featured-tools__control {
+  width: 25px;
 }
-
-.featured-tools__control:focus-visible {
-  outline: 2px solid var(--sh-accent, #ff8c1a);
-  outline-offset: 2px;
+.more {
+  margin-left: 8px;
+  color: var(--ink);
 }
-
+.featured-tools__control:hover,
+.more:hover {
+  color: var(--highlight);
+}
 .featured-tools__control:disabled {
-  cursor: not-allowed;
   opacity: 0.35;
 }
-
 .featured-tools__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -154,14 +151,17 @@ function nextPage() {
   font-size: 0.9rem;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 980px) {
   .featured-tools__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 720px) {
-  .featured-tools__grid {
+  .featured-tools__grid.expanded {
+    grid-template-columns: 1fr;
+  }
+  .featured-tools__grid:not(.expanded) {
     display: flex;
     gap: 0.85rem;
     overflow-x: auto;
@@ -169,7 +169,7 @@ function nextPage() {
     scroll-snap-type: x mandatory;
   }
 
-  .featured-tools__grid > :deep(*) {
+  .featured-tools__grid:not(.expanded) > :deep(*) {
     flex: 0 0 min(78vw, 18rem);
     scroll-snap-align: start;
   }
