@@ -65,6 +65,7 @@ const router = createRouter({
     },
     {
       path: '/skills/:slug',
+      alias: '/skills/repo/:slug',
       name: 'skill-detail',
       component: SkillDetail,
     },
@@ -87,7 +88,7 @@ const router = createRouter({
       redirect: '/mcp/development',
     },
     {
-      path: '/mcp/:category/:subcategory?',
+      path: '/mcp/:category(development|database|ai|cloud)/:subcategory?',
       name: 'mcp-category',
       component: () => import('@/pages/McpHomePage.vue'),
     },

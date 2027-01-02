@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { skillPath } from '@/lib/skillPath'
 import { computed } from 'vue'
 import { Code2, Eye, Star } from 'lucide-vue-next'
 import BookmarkButton from '@/components/bookmarks/BookmarkButton.vue'
@@ -75,7 +76,7 @@ function getAuthorColor(name: string): string {
 
 <template>
   <RouterLink
-    :to="`/skills/${skill.slug}`"
+    :to="skillPath(skill.slug)"
     class="group relative block overflow-hidden rounded-xl border border-gray-800 bg-[#1f1f1f] transition-[border-color,background-color,box-shadow,translate,scale] duration-300 ease-out-quint hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:border-gray-600 hover:shadow-lg hover:shadow-black/20 active:scale-[0.98]"
   >
     <!-- Colored top accent strip -->
