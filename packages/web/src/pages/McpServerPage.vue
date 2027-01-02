@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CatalogHeading from '@/components/CatalogHeading.vue'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
@@ -78,39 +79,30 @@ const toolCount = mcpServerToolGroups.reduce((total, group) => total + group.too
 </script>
 
 <template>
-  <div
-    class="mcp-server-page min-h-full bg-[#1f1f1f] text-white"
-    :class="{ 'mcp-server-page--light': isLightMode }"
-  >
-    <header class="border-b border-gray-800">
-      <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-        <p class="mb-3 text-xs font-medium uppercase tracking-widest text-gray-500">MCP Server</p>
-        <h1 class="mb-4 text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl">
-          Holy Grail MCP server
-        </h1>
-        <p class="max-w-2xl text-base leading-relaxed text-gray-400">
-          Let AI agents search and use the whole catalog — sites, Chrome extensions, MCP servers and
-          AI skills — through {{ toolCount }} tools, ready-made prompts and resources.
-        </p>
-
-        <ul class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2" aria-label="Ways to connect">
-          <li
-            v-for="mode in connectionModes"
-            :key="mode.title"
-            class="rounded-xl border border-gray-800 bg-[#1f1f1f] p-4"
-          >
-            <div class="flex items-center gap-2">
-              <component :is="mode.icon" class="h-4 w-4 text-accent-400" aria-hidden="true" />
-              <h2 class="text-sm font-semibold text-white">{{ mode.title }}</h2>
-              <span class="rounded-md border border-gray-800 px-2 py-0.5 text-xs text-gray-500">
-                {{ mode.transport }}
-              </span>
-            </div>
-            <p class="mt-2 text-xs leading-relaxed text-gray-400">{{ mode.description }}</p>
-          </li>
-        </ul>
-      </div>
-    </header>
+  <div class="mcp-server-page catalog-page" :class="{ 'mcp-server-page--light': isLightMode }">
+    <CatalogHeading
+      label="Holy Grail MCP"
+      title="Connect your agent"
+      :description="`Give your agent access to the catalog through ${toolCount} tools, prompts and resources. Choose a connection and copy the configuration for your client.`"
+    />
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <ul class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2" aria-label="Ways to connect">
+        <li
+          v-for="mode in connectionModes"
+          :key="mode.title"
+          class="rounded-xl border border-gray-800 bg-[#1f1f1f] p-4"
+        >
+          <div class="flex items-center gap-2">
+            <component :is="mode.icon" class="h-4 w-4 text-accent-400" aria-hidden="true" />
+            <h2 class="text-sm font-semibold text-white">{{ mode.title }}</h2>
+            <span class="rounded-md border border-gray-800 px-2 py-0.5 text-xs text-gray-500">
+              {{ mode.transport }}
+            </span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-gray-400">{{ mode.description }}</p>
+        </li>
+      </ul>
+    </div>
 
     <div class="mx-auto max-w-5xl space-y-14 px-4 py-10 sm:px-6 sm:py-12">
       <section aria-labelledby="mcp-endpoint-heading">

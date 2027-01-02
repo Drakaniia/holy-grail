@@ -1,5 +1,34 @@
 @import 'tailwindcss';
 
+.catalog-shell {
+  --canvas: #0a0a0a;
+  --surface: #161616;
+  --line: #292929;
+  --ink: #f7f7f7;
+  --secondary: #a1a1a1;
+  --highlight: #ff8c1a;
+  --footer-bg: var(--canvas);
+  --footer-border: var(--line);
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: 'Geist Sans', sans-serif;
+}
+html.light .catalog-shell {
+  --canvas: var(--mocha-bg);
+  --surface: var(--mocha-surface);
+  --line: var(--mocha-border);
+  --ink: var(--mocha-text);
+  --secondary: var(--mocha-muted);
+  --highlight: #b84c00;
+}
+.catalog-shell :focus-visible {
+  outline: 2px solid var(--highlight);
+  outline-offset: 2px;
+}
+.catalog-shell button:not(:disabled) {
+  cursor: pointer;
+}
+
 @theme {
   --font-sans: 'Geist Sans', 'sans-serif';
 
@@ -335,4 +364,19 @@ html.light .btn-primary {
 
 html.light .btn-primary:hover {
   background-color: var(--color-accent-600) !important;
+}
+
+.catalog-page {
+  min-height: 100%;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.catalog-page [class~='bg-[#1f1f1f]'] {
+  background-color: var(--surface);
+}
+.catalog-page .border-gray-800 {
+  border-color: var(--line);
+}
+.catalog-page .border-gray-700 {
+  border-color: color-mix(in srgb, var(--ink) 20%, var(--canvas));
 }

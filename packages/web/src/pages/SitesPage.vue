@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import CatalogHeading from '@/components/CatalogHeading.vue'
 import { computed, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { Calendar, ChevronDown, List, Search, Send, Shuffle, Sparkles } from 'lucide-vue-next'
+import { Calendar, ChevronDown, List, Search, Send, Shuffle } from 'lucide-vue-next'
 import { sortSitesForTab, useSitesStore, type SiteSortTab } from '@/stores/sites'
 import PaginationControls from '@/components/PaginationControls.vue'
 import SiteCard from '@/components/sites/SiteCard.vue'
@@ -239,49 +240,14 @@ watch(totalPages, (pages) => {
 </script>
 
 <template>
-  <div class="sites-page bg-[#1f1f1f] text-white">
-    <div class="border-b border-gray-800">
-      <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-12">
-        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
-          <div class="min-w-0 flex-1">
-            <p class="text-xs font-medium text-gray-500 uppercase tracking-widest mb-3">
-              {{ category }}
-            </p>
-            <h1 class="text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl mb-4">
-              {{ pageTitle }}
-            </h1>
-            <p class="text-gray-400 text-base leading-relaxed max-w-2xl">
-              {{ pageDescription }}
-            </p>
-          </div>
-
-          <div class="w-full flex-shrink-0 sm:w-auto">
-            <div
-              class="w-full border border-gray-800 rounded-xl px-5 py-4 sm:min-w-[200px] sm:px-6 sm:py-5"
-              style="background: linear-gradient(to right, #1f1f1f 0%, #1f1f1f 100%)"
-            >
-              <p class="text-xs font-medium text-gray-500 uppercase tracking-widest mb-2">
-                COLLECTION
-              </p>
-              <div class="flex items-baseline gap-2 mb-2">
-                <span class="text-3xl font-bold text-white">{{ filteredSites.length }}</span>
-                <span class="text-sm text-gray-500">sites</span>
-              </div>
-              <div class="flex items-center gap-1.5 text-gray-500 text-xs">
-                <Sparkles class="w-3 h-3 text-yellow-500" />
-                <span>Updated May 20, 2026</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
+  <div class="sites-page catalog-page">
+    <CatalogHeading
+      :title="pageTitle"
+      :description="pageDescription"
+      :label="filteredSites.length + ' sites'"
+    />
     <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 sm:py-6">
-      <div
-        class="border border-gray-800 rounded-xl p-4 mb-6"
-        style="background: linear-gradient(to right, #1f1f1f 0%, #1f1f1f 100%)"
-      >
+      <div class="mb-6">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div class="relative min-w-0 flex-1">
             <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
@@ -452,8 +418,8 @@ watch(totalPages, (pages) => {
   Dark defaults; light values apply when html.light is toggled.
 */
 .sites-page {
-  --sp-bg: #1a1a1a;
-  --sp-surface: #222222;
+  --sp-bg: var(--canvas);
+  --sp-surface: var(--surface);
   --sp-surface-hover: #2a2a2a;
   --sp-border: rgba(255, 255, 255, 0.08);
   --sp-border-strong: rgba(255, 255, 255, 0.14);

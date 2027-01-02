@@ -1,289 +1,165 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, shallowRef } from 'vue'
+import { defineAsyncComponent } from 'vue'
 import { useRoute } from 'vue-router'
-import { Bookmark, Menu, UserRound, X } from 'lucide-vue-next'
-import { useSitesStore } from '@/stores/sites'
-import { useSkillsStore } from '@/stores/skills'
-import { useExtensionsStore } from '@/stores/extensions'
+import { Bookmark, Menu, X } from 'lucide-vue-next'
 import { useDeferredAuthStatus } from '@/composables/useDeferredAuthStatus'
 import { useAuthDialog } from '@/composables/useAuthDialog'
-import holyGrailLogo from '@/assets/holy-grail.png'
-import { SEGMENT_LABELS, titleCase } from '@/components/sidebar/sidebarNav'
+import { getSidebarSectionForPath } from './sidebar/sidebarNav'
 
-const props = withDefaults(
-  defineProps<{
-    mobileMenuOpen?: boolean
-  }>(),
-  {
-    mobileMenuOpen: false,
-  },
-)
-
-const emit = defineEmits<{
-  toggleMobileMenu: []
-}>()
-
+defineProps<{ mobileMenuOpen: boolean }>()
+const emit = defineEmits<{ toggleMobileMenu: [] }>()
 const UserProfilePill = defineAsyncComponent(() => import('@/components/auth/UserProfilePill.vue'))
 const { isAuthenticated } = useDeferredAuthStatus()
 const { openAuthDialog } = useAuthDialog()
-const sites = useSitesStore()
-const skills = useSkillsStore()
-const extensions = useExtensionsStore()
 const route = useRoute()
-const TOOLTIP_WARM_DELAY_MS = 400
-const isTooltipWarm = shallowRef(false)
-let tooltipWarmTimer: number | undefined
-
-function clearTooltipWarmTimer() {
-  if (typeof window !== 'undefined' && tooltipWarmTimer !== undefined) {
-    window.clearTimeout(tooltipWarmTimer)
-    tooltipWarmTimer = undefined
-  }
-}
-
-function scheduleTooltipWarm() {
-  clearTooltipWarmTimer()
-
-  if (typeof window === 'undefined') return
-
-  tooltipWarmTimer = window.setTimeout(() => {
-    tooltipWarmTimer = undefined
-    isTooltipWarm.value = true
-  }, TOOLTIP_WARM_DELAY_MS)
-}
-
-function resetTooltipWarm() {
-  clearTooltipWarmTimer()
-  isTooltipWarm.value = false
-}
-
-const currentSite = computed(() => {
-  if (route.name !== 'site-detail' || typeof route.params.slug !== 'string') {
-    return null
-  }
-
-  return sites.getSiteBySlug(route.params.slug) ?? null
-})
-const currentSkill = computed(() => {
-  if (route.name !== 'skill-detail' || typeof route.params.slug !== 'string') {
-    return null
-  }
-
-  return skills.getSkillBySlug(route.params.slug) ?? null
-})
-const currentExtension = computed(() => {
-  if (route.name !== 'extension-detail' || typeof route.params.slug !== 'string') {
-    return null
-  }
-
-  return extensions.getExtensionBySlug(route.params.slug) ?? null
-})
-const currentSiteCollectionTrail = computed(() => {
-  if (!currentSite.value) return []
-
-  const segments = currentSite.value.subcategory
-    ? [currentSite.value.parentCategory, currentSite.value.subcategory]
-    : [currentSite.value.parentCategory || currentSite.value.category]
-  const seenLabels = new Set<string>()
-
-  return segments.map(formatCollectionLabel).filter((label) => {
-    const key = label.toLowerCase()
-    if (!key || seenLabels.has(key)) return false
-
-    seenLabels.add(key)
-    return true
-  })
-})
-
-const isHomePage = computed(() => route.path === '/')
-
-function formatCollectionLabel(value: string): string {
-  return SEGMENT_LABELS[value] ?? titleCase(value)
-}
+const tabs = [
+  { label: 'Explore', to: '/', key: 'sites' },
+  { label: 'Agent Skills', to: '/skills/skills', key: 'skills' },
+  { label: 'MCP Servers', to: '/mcp/development', key: 'mcp' },
+  { label: 'Extensions', to: '/extensions/writing', key: 'extensions' },
+]
 </script>
 
 <template>
-  <nav
-    class="sticky top-0 z-50 flex h-14 items-center justify-between border-b border-gray-800 bg-[#1f1f1f] px-3 text-white sm:px-4 md:h-12"
-  >
-    <div class="flex min-w-0 flex-1 items-center gap-2">
-      <button
-        type="button"
-        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-800 bg-[#1f1f1f] text-gray-300 transition-[color,background-color,border-color,transform] duration-150 ease-out-quint hover:border-gray-700 hover:text-white active:scale-[0.96] md:hidden"
-        :aria-expanded="props.mobileMenuOpen"
-        aria-controls="mobile-sidebar"
-        :aria-label="props.mobileMenuOpen ? 'Close navigation' : 'Open navigation'"
-        @click="emit('toggleMobileMenu')"
-      >
-        <component :is="props.mobileMenuOpen ? X : Menu" class="h-5 w-5" />
-      </button>
-
-      <RouterLink
-        to="/"
-        class="flex min-w-0 items-center gap-2 text-sm font-bold uppercase tracking-tight text-white md:hidden"
-      >
-        <img :src="holyGrailLogo" alt="" class="h-6 w-6 shrink-0 rounded" />
-        <span class="truncate">
-          {{
-            currentSite
-              ? currentSite.name
-              : currentSkill
-                ? currentSkill.title
-                : currentExtension
-                  ? currentExtension.name
-                  : 'Holy Grail'
-          }}
-        </span>
-      </RouterLink>
-
-      <nav
-        v-if="currentSiteCollectionTrail.length"
-        class="hidden min-w-0 max-w-[18rem] items-center gap-1.5 rounded-md bg-[#1f1f1f] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-gray-500 sm:flex lg:max-w-none"
-        aria-label="Current site collection"
-      >
-        <template v-for="(label, index) in currentSiteCollectionTrail" :key="`${label}-${index}`">
-          <span
-            class="min-w-0 truncate"
-            :class="
-              index === currentSiteCollectionTrail.length - 1 ? 'text-gray-300' : 'text-gray-500'
-            "
-          >
-            {{ label }}
-          </span>
-          <span v-if="index < currentSiteCollectionTrail.length - 1" class="shrink-0 text-gray-700">
-            /
-          </span>
-        </template>
-      </nav>
-
-      <span
-        v-else-if="isHomePage"
-        class="hidden min-w-0 items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-semibold uppercase tracking-widest text-gray-400 sm:flex"
-      >
-        Browse
-      </span>
-    </div>
-
-    <div
-      class="navbar-actions flex shrink-0 items-center gap-1.5 sm:gap-3 md:gap-4"
-      :data-tooltip-warm="isTooltipWarm"
-      @pointerenter="scheduleTooltipWarm"
-      @pointerleave="resetTooltipWarm"
+  <header class="bar">
+    <button
+      class="menu md:hidden"
+      :aria-expanded="mobileMenuOpen"
+      aria-controls="mobile-sidebar"
+      :aria-label="mobileMenuOpen ? 'Close navigation' : 'Open navigation'"
+      @click="emit('toggleMobileMenu')"
     >
-      <span class="tooltip-shell">
-        <RouterLink
-          to="/bookmarks"
-          class="nav-icon-button nav-icon-button--light-white inline-flex"
-          aria-label="Saved items"
-        >
-          <Bookmark class="h-4 w-4" />
-        </RouterLink>
-        <span class="tooltip-bubble">Saved items</span>
-      </span>
-
-      <template v-if="isAuthenticated">
-        <UserProfilePill />
-      </template>
+      <component :is="mobileMenuOpen ? X : Menu" :size="20" />
+    </button>
+    <RouterLink to="/" class="wordmark">Holy Grail</RouterLink>
+    <nav class="hidden md:flex tabs" aria-label="Directory">
+      <RouterLink
+        v-for="tab in tabs"
+        :key="tab.key"
+        :to="tab.to"
+        class="tab"
+        :class="{
+          active:
+            getSidebarSectionForPath(route.path) === tab.key ||
+            (tab.key === 'mcp' && route.name === 'mcp-server'),
+        }"
+      >
+        {{ tab.label }}
+      </RouterLink>
+    </nav>
+    <div class="actions">
+      <RouterLink to="/bookmarks" class="action saved" title="Saved items" aria-label="Saved items"
+        ><Bookmark :size="16"
+      /></RouterLink>
+      <UserProfilePill v-if="isAuthenticated" />
       <template v-else>
-        <button
-          type="button"
-          class="inline-flex h-8 items-center gap-2 rounded-lg border border-gray-700 px-2 text-sm font-semibold transition-[color,background-color,border-color,transform] duration-150 ease-out-quint hover:bg-[#1f1f1f] active:scale-[0.96] sm:px-3"
-          @click="openAuthDialog('login')"
-        >
-          <UserRound class="h-4 w-4 text-gray-400" />
-          <span>Login</span>
-        </button>
-        <button
-          type="button"
-          class="inline-flex h-8 items-center gap-2 rounded-lg border border-accent-500/40 bg-accent-500/10 px-2 text-sm font-semibold text-accent-200 transition-[color,background-color,border-color,transform] duration-150 ease-out-quint hover:bg-accent-500/20 active:scale-[0.96] sm:px-3"
-          @click="openAuthDialog('signup')"
-        >
-          <UserRound class="h-4 w-4 text-accent-300" />
-          <span>Sign Up</span>
-        </button>
+        <button class="action" @click="openAuthDialog('login')">Log in</button>
+        <button class="action signup" @click="openAuthDialog('signup')">Sign up</button>
       </template>
     </div>
-  </nav>
+  </header>
 </template>
 
 <style scoped>
-.nav-icon-button {
-  position: relative;
-  height: 2rem;
-  width: 2rem;
-  flex-shrink: 0;
+.bar,
+.actions,
+.action,
+.tab {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 0.5rem;
-  border: 1px solid #3a3a3a;
-  background: #272727;
-  color: #b7bcc4;
-  transition:
-    border-color 160ms var(--ease-out-quint),
-    background-color 160ms var(--ease-out-quint),
-    color 160ms var(--ease-out-quint),
-    transform 160ms var(--ease-out-quint);
 }
-
-.nav-icon-button:hover {
-  border-color: #4b5563;
-  background: #303030;
-  color: #ffffff;
-}
-
-.nav-icon-button:active {
-  transform: scale(0.96);
-}
-
-.tooltip-shell {
+.bar {
   position: relative;
-  align-items: center;
-  justify-content: center;
+  z-index: 50;
+  height: 54px;
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  padding: 0 clamp(12px, 1.7vw, 32px);
+  gap: 10px;
 }
-
-.tooltip-bubble {
-  pointer-events: none;
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 0.5rem);
-  z-index: 80;
-  transform: translate(-50%, -0.25rem);
+.wordmark {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.055em;
   white-space: nowrap;
-  border-radius: 0.375rem;
-  border: 1px solid #3f3f46;
-  background: #27272a;
-  padding: 0.35rem 0.5rem;
-  color: #e5e7eb;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1;
-  opacity: 0;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
-  transition:
-    opacity 140ms var(--ease-out-quint),
-    transform 140ms var(--ease-out-quint);
 }
-
-.tooltip-shell:hover .tooltip-bubble,
-.tooltip-shell:has(:focus-visible) .tooltip-bubble {
-  opacity: 1;
-  transform: translate(-50%, 0);
+.tabs {
+  height: 100%;
+  gap: clamp(16px, 2.2vw, 34px);
+  margin-left: clamp(12px, 2vw, 30px);
 }
-
-/* Hold the first tooltip back so it can't fire by accident on the way to something else. */
-.tooltip-shell:hover .tooltip-bubble {
-  transition-delay: 400ms, 400ms;
-} /* Once one tooltip has been open, the rest are instant while the pointer stays in the toolbar. */
-.navbar-actions[data-tooltip-warm] .tooltip-shell:hover .tooltip-bubble {
-  transition-delay: 0ms, 0ms;
-  transition-duration: 0ms, 0ms;
+.tab {
+  position: relative;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  /* Tooltips fade in place rather than sliding down from the button. */
-  .tooltip-bubble {
-    transform: translate(-50%, 0);
-    transition: opacity 140ms ease;
+.tab.active,
+.tab:hover {
+  color: var(--ink);
+}
+.tab.active::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--highlight);
+}
+.actions {
+  margin-left: auto;
+  gap: 8px;
+}
+.action {
+  justify-content: center;
+  height: 32px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  transition: background-color 150ms;
+}
+.saved {
+  width: 32px;
+  padding: 0;
+  color: var(--secondary);
+}
+.action:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+.signup {
+  color: var(--canvas);
+  background: var(--ink);
+  border-color: transparent;
+}
+.signup:hover {
+  background: var(--highlight);
+  color: var(--canvas);
+}
+@container (max-width: 670px) {
+  .tabs {
+    display: none;
+  }
+}
+@container (max-width: 550px) {
+  .bar {
+    gap: 8px;
+  }
+  .action {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .saved {
+    border: 0;
+    padding: 0;
+    width: 24px;
+  }
+  .actions {
+    gap: 5px;
+  }
+  .wordmark {
+    font-size: 16px;
   }
 }
 </style>

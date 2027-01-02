@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CatalogHeading from '@/components/CatalogHeading.vue'
 import { computed, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Search, TrendingUp, Clock, Sparkles } from 'lucide-vue-next'
@@ -125,39 +126,20 @@ watch(totalPages, (pages) => {
 </script>
 
 <template>
-  <div class="bg-[#1f1f1f] text-white">
-    <!-- Simplified Header -->
-    <div class="border-b border-gray-800">
-      <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
-        <div class="flex flex-col gap-2">
-          <h1 class="font-mono text-3xl font-bold text-white sm:text-4xl">
-            {{ pageTitle }}<span class="text-accent-500">_</span>
-          </h1>
-          <p class="max-w-2xl text-base leading-relaxed text-gray-400">
-            {{ pageDescription }}
-          </p>
-        </div>
-      </div>
-    </div>
-
+  <div class="catalog-page">
+    <CatalogHeading :title="pageTitle" :description="pageDescription" label="Agent Skills" />
     <!-- Unified Filter Bar -->
     <div class="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-8">
-      <div class="mb-6 rounded-xl border border-gray-800 bg-[#1f1f1f] p-4">
+      <div class="mb-6">
         <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <!-- Search input with $ prefix -->
           <div class="relative min-w-0 flex-1">
-            <span
-              class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 font-mono text-sm text-gray-500"
-            >
-              $
-            </span>
-            <Search class="absolute left-7 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
+            <Search class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
             <input
               v-model="store.searchQuery"
               @input="store.setSearchQuery(store.searchQuery)"
               type="text"
               placeholder="Search skills..."
-              class="w-full rounded-lg border border-gray-700 bg-[#1f1f1f] py-2.5 pl-12 pr-4 text-sm text-white placeholder-gray-500 transition-[color,background-color,border-color,box-shadow] duration-150 ease-out-quint focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500"
+              class="w-full rounded-lg border border-gray-700 bg-[#1f1f1f] py-2.5 pl-10 pr-4 text-sm text-white placeholder-gray-500 transition-[color,background-color,border-color,box-shadow] duration-150 ease-out-quint focus:border-accent-500 focus:outline-none focus:ring-1 focus:ring-accent-500"
             />
           </div>
 

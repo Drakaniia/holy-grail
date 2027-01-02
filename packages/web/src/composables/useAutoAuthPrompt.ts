@@ -71,8 +71,9 @@ export function useAutoAuthPrompt(options: AutoAuthPromptOptions = {}) {
   const { authDialogState, openAuthDialog } = useAuthDialog()
   const isAuthenticated = options.isAuthenticated
 
-  function isCurrentAuthRoute(): boolean {
-    if (isAuthRouteName(route.name)) return true
+  function shouldSkipPrompt(): boolean {
+    if (route.name === 'home' || route.name === 'mcp-server' || isAuthRouteName(route.name))
+      return true
     if (isAuthPath(route.path) || isAuthPath(route.fullPath)) return true
     return false
   }
@@ -84,7 +85,7 @@ export function useAutoAuthPrompt(options: AutoAuthPromptOptions = {}) {
     if (autoTriggered) return
     if (authDialogState.value.isOpen) return
     // Double-check not on auth route at trigger time
-    if (isCurrentAuthRoute()) return
+    if (shouldSkipPrompt()) return
 
     autoTriggered = true
     isShowing.value = true
@@ -126,7 +127,7 @@ export function useAutoAuthPrompt(options: AutoAuthPromptOptions = {}) {
           clearTimer()
           return
         }
-        if (isCurrentAuthRoute()) {
+        if (shouldSkipPrompt()) {
           clearTimer()
           return
         }

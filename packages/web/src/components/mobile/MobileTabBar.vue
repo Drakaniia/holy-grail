@@ -46,7 +46,7 @@ const tabs: MobileTab[] = [
 
 <template>
   <nav
-    class="fixed inset-x-0 bottom-0 z-40 border-t border-gray-800 bg-[#1f1f1f]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden supports-[backdrop-filter]:bg-[#1f1f1f]/80"
+    class="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--line)] bg-[var(--canvas)] pb-[env(safe-area-inset-bottom)] md:hidden"
     aria-label="Primary"
   >
     <ul class="flex h-14 items-stretch">
@@ -59,11 +59,11 @@ const tabs: MobileTab[] = [
           <component
             :is="tab.icon"
             class="h-5 w-5"
-            :class="tab.matches(route.path) ? 'text-white' : 'text-gray-400'"
+            :class="tab.matches(route.path) ? 'text-[var(--highlight)]' : 'text-gray-400'"
           />
           <span
             class="truncate text-[10px] leading-none font-medium"
-            :class="tab.matches(route.path) ? 'text-white' : 'text-gray-400'"
+            :class="tab.matches(route.path) ? 'text-[var(--highlight)]' : 'text-gray-400'"
           >
             {{ tab.name }}
           </span>

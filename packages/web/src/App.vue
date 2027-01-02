@@ -1,8 +1,18 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onMounted, onUnmounted, shallowRef, watch } from 'vue'
+import {
+  computed,
+  defineAsyncComponent,
+  onMounted,
+  onUnmounted,
+  shallowRef,
+  useTemplateRef,
+  watch,
+} from 'vue'
 import { RouterView, useRoute } from 'vue-router'
 import AppToast from './components/AppToast.vue'
 import AuthDialogRoot from './components/auth/AuthDialogRoot.vue'
+import CatalogRail from './components/sidebar/CatalogRail.vue'
+import { useCommandPalette } from '@/composables/useCommandPalette'
 import Navbar from './components/Navbar.vue'
 import Footer from './components/Footer.vue'
 import MobileCategoryChips from './components/mobile/MobileCategoryChips.vue'
@@ -37,19 +47,21 @@ const isSidebarCollapsed = shallowRef(getStoredSidebarCollapsed())
 const sidebarWidth = shallowRef(getStoredSidebarWidth())
 const isResizingSidebar = shallowRef(false)
 const isMobileSidebarOpen = shallowRef(false)
-const isCommandPaletteOpen = shallowRef(false)
-const isCommandPaletteInstant = shallowRef(false)
+const {
+  isOpen: isCommandPaletteOpen,
+  instant: isCommandPaletteInstant,
+  open: openCommandPalette,
+} = useCommandPalette()
+const main = useTemplateRef<HTMLElement>('main')
 
 let resizeStartX = 0
 let resizeStartWidth = 0
 
 function getStoredSidebarCollapsed() {
-  if (typeof window === 'undefined') return false
-
   try {
-    return window.localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY) === 'true'
+    return window.localStorage.getItem(SIDEBAR_COLLAPSED_STORAGE_KEY) !== 'false'
   } catch {
-    return false
+    return true
   }
 }
 
@@ -92,13 +104,6 @@ function setSidebarCollapsed(collapsed: boolean) {
 
 function toggleSidebar() {
   setSidebarCollapsed(!isSidebarCollapsed.value)
-}
-
-/** The only way back in when the column is retracted: a 16px invisible strip on the left edge. */
-function revealSidebarFromEdge() {
-  if (!isSidebarCollapsed.value) return
-
-  setSidebarCollapsed(false)
 }
 
 function startSidebarResize(event: PointerEvent) {
@@ -146,15 +151,27 @@ function toggleMobileSidebar() {
   isMobileSidebarOpen.value = !isMobileSidebarOpen.value
 }
 
-function openCommandPalette(instant = false) {
-  if (!shouldRenderAppShell.value) return
-
-  isCommandPaletteInstant.value = instant
-  isCommandPaletteOpen.value = true
-}
-
 function handleGlobalShortcut(event: KeyboardEvent) {
+  if (!shouldRenderAppShell.value) return
   const key = event.key.toLowerCase()
+  if (key === 'escape') closeMobileSidebar()
+  if (
+    key === '/' &&
+    isSidebarCollapsed.value &&
+    !isMobileSidebarOpen.value &&
+    !event.ctrlKey &&
+    !event.metaKey &&
+    !event.altKey
+  ) {
+    if (
+      event.target instanceof HTMLElement &&
+      event.target.closest('input, textarea, select, [contenteditable="true"]')
+    )
+      return
+    event.preventDefault()
+    openCommandPalette(true)
+    return
+  }
 
   if (!(event.ctrlKey || event.metaKey) || event.altKey) return
 
@@ -165,7 +182,7 @@ function handleGlobalShortcut(event: KeyboardEvent) {
     return
   }
 
-  if (key === 'b' && shouldRenderAppShell.value) {
+  if (key === 'b') {
     event.preventDefault()
     // Below md there is no docked column, so the same chord drives the drawer instead of doing nothing.
     if (window.matchMedia('(min-width: 768px)').matches) {
@@ -176,24 +193,14 @@ function handleGlobalShortcut(event: KeyboardEvent) {
   }
 }
 
-/**
- * The column hands its space back through `margin-left`, not `width`: a shrinking width re-wraps
- * every label and the pinned promo card on each frame, so the collapse reads as a jolt. Holding the
- * width and sliding the whole box out keeps that text laid out exactly once.
- */
-const sidebarShellStyle = computed(() => ({
-  width: `${sidebarWidth.value}px`,
-  marginLeft: isSidebarCollapsed.value ? `-${sidebarWidth.value}px` : '0px',
-  opacity: isSidebarCollapsed.value ? '0' : '1',
-}))
-
 watch(isSidebarCollapsed, (collapsed) => {
   persistSidebarCollapsed(collapsed)
 })
 
 watch(
   () => route.fullPath,
-  () => {
+  (_, previous) => {
+    if (previous.split(/[?#]/)[0] !== route.path) main.value?.scrollTo(0, 0)
     closeMobileSidebar()
     isCommandPaletteOpen.value = false
   },
@@ -216,26 +223,17 @@ onUnmounted(() => {
 
   <div
     v-else-if="shouldRenderAppShell || isAuthRoute"
-    class="flex h-[100dvh] overflow-hidden bg-[#1f1f1f] text-white"
+    class="catalog-shell flex h-[100dvh] overflow-hidden"
   >
-    <!-- Left-edge reveal zone: the column is gone, this strip is how it comes back. -->
-    <div
-      v-if="isSidebarCollapsed"
-      class="fixed top-0 left-0 z-50 hidden h-full w-4 md:block"
-      aria-hidden="true"
-      @pointerenter="revealSidebarFromEdge"
-    ></div>
+    <CatalogRail v-if="isSidebarCollapsed" @expand="toggleSidebar" @search="openCommandPalette()" />
 
     <aside
+      v-else
       class="desktop-sidebar-shell relative z-[70] hidden h-full min-w-0 shrink-0 md:block"
-      :class="{
-        'desktop-sidebar-shell--collapsed': isSidebarCollapsed,
-        'pointer-events-none': isSidebarCollapsed,
-      }"
-      :style="sidebarShellStyle"
+      :style="{ width: sidebarWidth + 'px' }"
       aria-label="Main navigation"
     >
-      <Sidebar :collapsed="isSidebarCollapsed" @collapse="setSidebarCollapsed(true)" />
+      <Sidebar @collapse="setSidebarCollapsed(true)" />
 
       <!-- Resize: an 8px hit area plus a 4px grip, both col-resize; double-click resets. -->
       <div
@@ -281,11 +279,11 @@ onUnmounted(() => {
     </Transition>
 
     <div
-      class="flex min-w-0 flex-1 flex-col overflow-hidden pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0"
+      class="catalog-body flex min-w-0 flex-1 flex-col overflow-hidden pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0"
     >
       <Navbar :mobile-menu-open="isMobileSidebarOpen" @toggle-mobile-menu="toggleMobileSidebar" />
-      <MobileCategoryChips />
-      <main class="min-h-0 min-w-0 flex-1 overflow-y-auto">
+      <MobileCategoryChips v-if="route.name !== 'home'" />
+      <main ref="main" class="min-h-0 min-w-0 flex-1 overflow-y-auto">
         <div class="flex min-h-full min-w-0 flex-col">
           <div class="min-w-0 flex-1">
             <RouterView />
@@ -309,6 +307,9 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+.catalog-body {
+  container-type: inline-size;
+}
 .mobile-sidebar-enter-active,
 .mobile-sidebar-leave-active {
   transition: opacity 180ms ease;
@@ -332,17 +333,9 @@ onUnmounted(() => {
 .desktop-sidebar-shell {
   max-width: calc(100% - 360px);
   overflow: hidden;
-  /* Explicit properties only: `transition: all` would animate max-width and the hairline border. */
-  transition:
-    margin-left 200ms cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .desktop-sidebar-shell {
-    transition: none;
-  }
-
   /* The mobile drawer fades in place instead of sliding across the viewport. */
   .mobile-sidebar-enter-active,
   .mobile-sidebar-leave-active,

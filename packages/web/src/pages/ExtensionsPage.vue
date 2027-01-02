@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import CatalogHeading from '@/components/CatalogHeading.vue'
 import { computed, onMounted, shallowRef, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useExtensionsStore } from '@/stores/extensions'
@@ -53,21 +54,8 @@ watch(parentCategory, () => {
 </script>
 
 <template>
-  <div class="bg-[#1f1f1f] text-white">
-    <div class="border-b border-gray-800">
-      <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 sm:py-12">
-        <p class="text-xs font-medium text-gray-500 uppercase tracking-widest mb-3">
-          {{ parentCategory }}
-        </p>
-        <h1 class="text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl mb-4">
-          {{ pageTitle }}
-        </h1>
-        <p class="text-gray-400 text-base leading-relaxed max-w-2xl">
-          {{ pageDescription }}
-        </p>
-      </div>
-    </div>
-
+  <div class="catalog-page">
+    <CatalogHeading :title="pageTitle" :description="pageDescription" label="Extensions" />
     <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 sm:py-6">
       <div class="mb-4 flex items-center gap-3">
         <button
